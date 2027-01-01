@@ -2,11 +2,10 @@
 <html lang="en-AU"><head><meta charset="utf-8">
 <title>Plate by plate</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="Plate by plate"><meta property="og:description" content="A 12-week home training plan and workout log"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Plate by plate"><meta name="theme-color" content="#ff8263">
+<meta property="og:title" content="Plate by plate"><meta property="og:description" content="A 12-week home training plan and workout log"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Plate by plate"><meta name="theme-color" content="#f8d0de">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0c11);--ink:light-dark(#2b0f16,#ffeae3);--soft:light-dark(#fff0ea,#2d161c);--line:light-dark(#efcfc4,#54303a);--mute:light-dark(#76525a,#d0a9a6);--go:light-dark(#2b0f16,#ff8263);--goink:light-dark(#fff,#2b0f16);--mark:light-dark(#d84a29,#ff8263);--coral:#ff8263;--dark:#2b0f16;--yolk:#ffd541}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fffafc;--ink:#3b2342;--soft:#fcedf3;--line:#ecd3df;--mute:#75597a;--go:#704a85;--goink:#fff;--mark:#b04a7d;--coral:#f8d0de;--dark:#3b2342;--yolk:#d3bdf0}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
 h1,h2,h3{line-height:1.1;margin:0;font-stretch:115%;font-weight:750}h1{font-size:32px}h2{font-size:23px}h3{font-size:18px}p{margin:0}
@@ -24,19 +23,20 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600}.card{background:var(-
 .hero{background:var(--coral);color:var(--dark)}.hero .w{padding-block:20px 26px}.hero .m{color:var(--dark)}
 .dials{display:grid;grid-template-columns:1fr 1.45fr 1fr;align-items:end;gap:8px;text-align:center}.dials svg{width:100%;display:block}.dials b{font-weight:650;font-size:15px}
 .dials text{font:750 30px Archivo,sans-serif;fill:var(--dark);text-anchor:middle}
-.bar{position:relative;display:flex;align-items:center;gap:6px;height:112px;padding:0 20px 0 30px}.bar::before{content:"";position:absolute;inset:50% 0 auto 0;height:12px;margin-top:-6px;border-radius:6px;background:#7e4a44}
+.bar{position:relative;display:flex;align-items:center;gap:6px;height:112px;padding:0 20px 0 30px}.bar::before{content:"";position:absolute;inset:50% 0 auto 0;height:12px;margin-top:-6px;border-radius:6px;background:#a486ae}
 .bar::after{content:"";position:absolute;left:14px;top:50%;width:12px;height:38px;margin-top:-19px;border-radius:4px;background:var(--dark)}
-.plate{position:relative;z-index:1;flex:1;height:106px;padding:0;border-radius:10px;background:#ffb39d;color:var(--dark);border:2.5px solid var(--dark);font-size:14px}.plate.c{height:76px}.plate.ok{background:var(--yolk)}
+.plate{position:relative;z-index:1;flex:1;height:106px;padding:0;border-radius:10px;background:#fdeaf1;color:var(--dark);border:2.5px solid var(--dark);font-size:14px}.plate.c{height:76px}.plate.ok{background:var(--yolk)}
 .names{display:flex;gap:6px;padding:0 20px 0 30px;text-align:center;font-size:13px;font-weight:600;margin-top:-8px}.names span{flex:1}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5}nav div{max-width:760px;margin:auto;display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
 nav button{flex:1;background:none;color:var(--mute);padding:4px 0;font-size:14px;min-height:50px}nav button[aria-current=page]{color:var(--dark);background:var(--coral)}
 #rest{position:fixed;inset:auto 0 calc(63px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--yolk);color:var(--dark)}#rest div{max-width:760px;margin:auto;display:flex;gap:8px;align-items:center;padding:8px 18px}#rest b{font-size:26px;flex:1;font-variant-numeric:tabular-nums}#rest button{background:var(--dark);color:#fff;padding:8px 14px}
 #toast{position:fixed;inset:auto 18px 84px;z-index:9;max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .sets{display:grid;gap:8px}.set{display:grid;grid-template-columns:20px 1fr 1fr 58px;gap:8px;align-items:center}.set button{padding:0;font-size:14px}.set input{text-align:center}
-:root{--d-body:light-dark(#cba79f,#8a636a);--d-far:light-dark(#e3cbc4,#5f4048);--d-hot:light-dark(#e0401c,#ff6a45);--d-warm:light-dark(#f59a7c,#c9705a);--d-kit:light-dark(#2b0f16,#ffeae3);--d-line:light-dark(#dcc3bb,#573840)}
+:root{--d-body:#cbbcd6;--d-far:#e4dbea;--d-hot:#d42f6d;--d-warm:#f29dbd;--d-kit:#3b2342;--d-line:#e0cfdd}
 .exh{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center}.exh .tile{padding:3px;width:92px;height:92px;min-height:0;background:var(--bg);border-radius:16px}.demo{display:block;width:100%;height:100%}
 .key{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px;font-weight:600}.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--d-hot)}.key .s::before{background:var(--d-warm)}
 .zoom{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;background:var(--bg);border-radius:16px;padding:12px;align-items:center}.bmap{width:100%;display:block}.bmap text{font:600 9px Archivo,sans-serif;fill:var(--mute);text-anchor:middle}
+.card button.q:not([aria-pressed=true]){background:var(--bg)}
 .list{display:grid}.list>*{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;justify-content:space-between;align-items:center}
 .hb{display:grid;grid-template-columns:104px 1fr 62px;gap:10px;align-items:center;font-size:14px}.hb i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--mark)}
 .chart{width:100%;height:190px;display:block}.chart text{font:600 13px Archivo,sans-serif;fill:var(--mute)}
@@ -193,7 +193,7 @@ function est(slot){const w=week();return S[slot].c?cmin(cardio(slot,w)):Math.rou
 const own=self===top&&location.protocol.startsWith('http'),inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad/.test(navigator.userAgent),andr=/Android/.test(navigator.userAgent);
 /* ---------- views ---------- */
 const TB=['Today','Plan','Trends','Coach','Guide'],HAB=['Protein at each meal','Water through the day','Outside for 10 min','Pelvic floor exercises','In bed on time'];
-const dial=(v,t,big)=>{const c=Math.PI*42;return`<div><svg viewBox="0 0 100 ${big?62:62}" role="img" aria-label="${t} ${v??'not set'}"><path d="M8 54A42 42 0 0 1 92 54" fill="none" stroke="#ffb39d" stroke-width="10" stroke-linecap="round"/>${v?`<path d="M8 54A42 42 0 0 1 92 54" fill="none" stroke="#2b0f16" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c*v/100} 999"/>`:''}<text x="50" y="54">${v??'–'}</text></svg><b>${t}</b></div>`};
+const dial=(v,t,big)=>{const c=Math.PI*42;return`<div><svg viewBox="0 0 100 ${big?62:62}" role="img" aria-label="${t} ${v??'not set'}"><path d="M8 54A42 42 0 0 1 92 54" fill="none" stroke="#fdeaf1" stroke-width="10" stroke-linecap="round"/>${v?`<path d="M8 54A42 42 0 0 1 92 54" fill="none" stroke="#704a85" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c*v/100} 999"/>`:''}<text x="50" y="54">${v??'–'}</text></svg><b>${t}</b></div>`};
 const sl=(k,t,a,b,v)=>`<label for="ci-${k}">${t}<input type="range" id="ci-${k}" data-ci="${k}" min="1" max="5" value="${v}"><span class="row sp m"><span>${a}</span><span>${b}</span></span></label>`;
 function vToday(){
  const d=today(),r=ready(d),a=advice(r),dn=doneS(),n=next(),w=week(),ci=D.ci||{sleep:d.sleep??7,wakes:d.wakes??0,energy:d.energy??3,sore:d.sore??2,stress:d.stress??3},hv=D.ci?.hrv??d.hrv,rh=D.ci?.rhr??d.rhr,bn=Math.max(base('hrv').n,base('rhr').n);

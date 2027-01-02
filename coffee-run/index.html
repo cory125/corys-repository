@@ -116,7 +116,9 @@ select{max-width:100%;padding-right:8px}select option{background:#1c2125}
 .s small{display:block;font-size:13px;font-weight:600;text-align:center;margin-top:2px;color:#23292d}
 .s h3{font-size:21px;overflow-wrap:anywhere}.m{display:block;font-size:15px;font-weight:600}
 .op::before,.cl::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#0b7a3e;box-shadow:0 0 0 2px #0e1113}.cl::before{background:#b30c18}
-.op,.cl{font-weight:800}.km{font-weight:800;white-space:nowrap}
+.un::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#ff9a1f;box-shadow:0 0 0 2px #0e1113}
+.op,.cl,.un{font-weight:800}
+.hol{background:#3a2c08;border:1px solid var(--amber);border-radius:6px;padding:10px 14px;margin:18px 0 0}.hol b{color:var(--amber)}.km{font-weight:800;white-space:nowrap}
 .tg{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.tg i{font-style:normal;font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px;background:#14181b;color:#fff}.tg i.l{background:#e8f03a;color:#14181b}.tg i.r{background:#ff7a1a;color:#14181b}
 .d{padding:16px 14px;border-top:3px solid #eaf6ff;box-shadow:inset 0 22px 26px -18px #cfe9ff66,inset 0 0 20px #000;background:linear-gradient(#20262a,#14181b)}
 .win .d{border-radius:6px;margin-top:14px}
@@ -128,6 +130,7 @@ select{max-width:100%;padding-right:8px}select option{background:#1c2125}
 .wk{background:#3a2410;border:1px solid #ff7a1a;border-radius:5px;padding:10px 12px}
 </style>
 <main class="w">
+<p class="hol" id="hol" role="status" hidden></p>
 <section id="find">
 <input id="q" type="search" placeholder="Name, street or suburb" aria-label="Search coffee shops" autocomplete="off" hidden>
 <div class="bar">
@@ -183,7 +186,7 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;st
 <div class="foot">
 <p><b>Live parking and roadworks.</b> Parking signs and planned road occupancies come straight from Brisbane City Council's open data when you open the app, covering signs within about 130 m of each shop. Underground car parks are left out. The register doesn't show clearance, bay length or whether a space is free, so check the kerb.</p>
 <p>Under Queensland road rules bus zones are for buses only. They are listed because you asked for them; follow your service's own policy before stopping in one.</p>
-<p><b>Hours and ratings</b> come from Google Maps and are rechecked a few shops at a time each day, so any one shop can be several days old. Tap “Photos and live rating” to be sure. Distances are straight lines from the station. This is an unofficial crew tool.</p>
+<p><b>Hours and ratings</b> come from Google Maps and are rechecked a few shops at a time each day, so any one shop can be several days old. Queensland public holidays are built in: closures show once a shop confirms them, and unconfirmed shops are marked. Tap “Photos and live rating” to be sure. Distances are straight lines from the station. This is an unofficial crew tool.</p>
 </div>
 </main>
 <nav aria-label="Main"><div><a href="#browse"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Browse</a><a href="#search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Search</a><a href="#spin-wheel"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>Spin</a></div></nav>
@@ -201,12 +204,15 @@ const T=m=>{m%=1440;const h=Math.floor(m/60),x=m%60;return(h%12||12)+(x?':'+Stri
 const when=ms=>{const t=bne(ms);return(iso(ms)==iso()?'today':t.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][t.getUTCMonth()])+' '+T(t.getUTCHours()*60+t.getUTCMinutes())};
 // Hours for a day offset from today: a dated special (holiday) beats the usual week
 const hrs=(s,o)=>{const sp=feed.special?.[iso(Date.now()+o*864e5)]?.[s.i];return sp=='closed'?[]:Array.isArray(sp)?sp:s.h?.[(now().d+o+7)%7]};
+// Queensland public holidays come from feed.json. Without confirmed hours for that date, say so rather than trust the usual week
+const holiday=o=>(feed.holidays||[]).find(h=>h.date==iso(Date.now()+o*864e5));
+const unsure=(s,o)=>!!holiday(o)&&!feed.special?.[iso(Date.now()+o*864e5)]?.[s.i];
 const status=s=>{const{d,m}=now();if(!s.h)return{o:false,t:'Hours unknown'};
-  for(const[a,b]of hrs(s,-1)||[])if(b>1440&&m<b-1440)return{o:true,t:'until '+T(b)};
-  for(const[a,b]of hrs(s,0)||[])if(m>=a&&m<b)return{o:true,t:b-a>=1440?'24 hours':'until '+T(b)};
-  for(let i=0;i<8;i++)for(const[a]of hrs(s,i)||[])if(i||a>m)return{o:false,t:'opens '+(i?(i==1?'tomorrow':DAYS[(d+i)%7])+' ':'')+T(a)};
+  for(const[a,b]of hrs(s,-1)||[])if(b>1440&&m<b-1440)return{o:true,u:unsure(s,-1),t:'until '+T(b)};
+  for(const[a,b]of hrs(s,0)||[])if(m>=a&&m<b)return{o:true,u:unsure(s,0),t:b-a>=1440?'24 hours':'until '+T(b)};
+  for(let i=0;i<8;i++)for(const[a]of hrs(s,i)||[])if(i||a>m)return{o:false,t:'opens '+(i?(i==1?'tomorrow':DAYS[(d+i)%7])+' ':'')+T(a)+(unsure(s,i)?', but that’s a public holiday and not confirmed':'')};
   return{o:false,t:'all week, per Google'}};
-const oc=s=>{const x=status(s);return s.h?`<span class="${x.o?'op':'cl'}">${x.o?'Open':'Closed'}</span> ${x.t}`:x.t};
+const oc=s=>{const x=status(s);return s.h&&x.u?`<span class="un">Usually open</span> ${x.t}. Public holiday hours not confirmed, call first`:s.h?`<span class="${x.o?'op':'cl'}">${x.o?'Open':'Closed'}</span> ${x.t}`:x.t};
 const has=(s,i)=>!!(s.near?s.near[i]:s.k&&s.k[i]);
 const title=x=>x.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase());
 const roadworks=s=>{const d=iso(),st=(s.t||'').toUpperCase(),su=(s.s||'').toUpperCase();return st?works.filter(w=>w.road_primary==st&&w.suburb==su&&w.start_date<=d&&w.end_date>=d):[]};
@@ -225,7 +231,7 @@ const detail=s=>{const g='https://www.google.com/maps/',q=encodeURIComponent(s.n
   <h4>Truck parking</h4><div class="pk">${park(s)}</div>
   ${EMB?`<iframe class="sv" title="Street View near ${E(s.n)}" loading="lazy" allowfullscreen src="https://www.google.com/maps?layer=c&cbll=${s.y},${s.x}&cbp=12,0,,0,0&output=svembed"></iframe>`:''}
   <div class="go" style="margin-bottom:16px"><a class="b" target="_blank" rel="noopener" href="${g}@?api=1&map_action=pano&viewpoint=${s.y},${s.x}">See the kerb in Street View</a></div>
-  <h4>Opening hours</h4>${s.h?`<dl class="hr">${DAYS.map((n,i)=>{const o=(i-d+7)%7,h=hrs(s,o)||[],sp=feed.special?.[iso(Date.now()+o*864e5)]?.[s.i];return`<dt class="${o?'':'now'}">${n}</dt><dd class="${o?'':'now'}">${h.length?h.map(([a,b])=>b-a>=1440?'24 hours':T(a)+' to '+T(b)).join(', '):'Closed'}${sp?' (special hours)':''}</dd>`}).join('')}</dl>`:'<p>Not listed.</p>'}
+  <h4>Opening hours</h4>${s.h?`<dl class="hr">${DAYS.map((n,i)=>{const o=(i-d+7)%7,h=hrs(s,o)||[],sp=feed.special?.[iso(Date.now()+o*864e5)]?.[s.i];return`<dt class="${o?'':'now'}">${n}</dt><dd class="${o?'':'now'}">${h.length?h.map(([a,b])=>b-a>=1440?'24 hours':T(a)+' to '+T(b)).join(', '):'Closed'}${sp?' (special hours)':unsure(s,o)?' usually, public holiday not confirmed':''}</dd>`}).join('')}</dl>${soon(14).filter(x=>x.date>iso(Date.now()+6*864e5)).map(x=>{const v=feed.special?.[x.date]?.[s.i];return`<p><b>${E(x.name)}, ${nice(x.date)}:</b> ${v=='closed'?'closed':Array.isArray(v)?v.map(([a,b])=>T(a)+' to '+T(b)).join(', '):'not confirmed yet'}</p>`}).join('')}`:'<p>Not listed.</p>'}
   <p>${E(s.a)}${s.p?`<br><a href="tel:${E(s.p.replace(/\s/g,''))}">${E(s.p)}</a>`:''}</p>
   <div class="go"><a class="b p" target="_blank" rel="noopener" href="${g}dir/?api=1&origin=${encodeURIComponent('279 Roma St, Brisbane City QLD 4000')}&destination=${q}&destination_place_id=${encodeURIComponent(s.i)}&travelmode=driving">Directions</a><a class="b" target="_blank" rel="noopener" href="${g}search/?api=1&query=${q}&query_place_id=${encodeURIComponent(s.i)}">Photos and live rating</a></div></div>`};
 const head=s=>`<span><span class="g5" style="--v:${+s.r||0}">${s.r?s.r.toFixed(1):'–'}</span><small>${s.c?s.c.toLocaleString('en-AU'):''}</small></span><span><h3>${E(s.n)}</h3><span class="m">${E(s.s)}</span><span class="m st">${oc(s)}</span><span class="tt">${tags(s)}</span></span><span class="km">${s.d.toFixed(1)} km</span>`;
@@ -246,7 +252,11 @@ const touch=()=>{if(!S.length)return;
   else $('list').querySelectorAll('.s').forEach(el=>{const s=S.find(x=>x.i==el.dataset.i);if(!s)return;el.querySelector('.st').innerHTML=oc(s);el.querySelector('.tt').innerHTML=tags(s);const p=el.querySelector('.pk');if(p)p.innerHTML=park(s)});
   const w=$('win').dataset.i,p=$('win').querySelector('.pk');if(w&&p){const s=S.find(x=>x.i==w);if(s)p.innerHTML=park(s)}
   if(view=='spin'&&!busy)side();board()};
-const board=()=>{const n=S.filter(s=>status(s).o).length,{m}=now();$('board').textContent=`${n} open now, ${T(m)}`;
+const nice=d=>{const t=new Date(d+'T00:00:00Z');return DAYS[(t.getUTCDay()+6)%7]+' '+t.getUTCDate()+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][t.getUTCMonth()]};
+const soon=n=>(feed.holidays||[]).filter(h=>h.date>=iso()&&h.date<=iso(Date.now()+n*864e5)).sort((a,b)=>a.date<b.date?-1:1);
+const banner=()=>{const H=soon(14),e=$('hol');e.hidden=!H.length;if(!H.length)return;const h=H[0],q=S.map(s=>feed.special?.[h.date]?.[s.i]).filter(Boolean),c=q.filter(x=>x=='closed').length,td=h.date==iso();
+  e.innerHTML=`<b>${td?'Today is a public holiday':'Public holiday coming up'}:</b> ${E(h.name)}${td?'':', '+nice(h.date)}. ${q.length?`${c} ${c==1?'shop':'shops'} confirmed closed, ${q.length-c} confirmed open, ${S.length-q.length} not confirmed.`:'No shop has confirmed its hours yet.'} Many cafes add a surcharge.`};
+const board=()=>{banner();const n=S.filter(s=>status(s).o).length,{m}=now();$('board').textContent=`${n} open now, ${T(m)}`;
   const c=Date.parse(feed.checkedAt||''),old=c&&Date.now()-c>3*864e5;
   $('live').innerHTML=`<i class="dot ${parkAt?'on':''}"></i>${parkAt?'Council signs checked '+when(parkAt):netFail?'Council feed unreachable, using saved signs':'Connecting to council feed'}${c?`. Hours updated ${when(c)}${old?', may be out of date':''}`:''}`};
 $('list').addEventListener('toggle',e=>{const t=e.target;if(t.open&&!t.querySelector('.d'))t.insertAdjacentHTML('beforeend',detail(S.find(s=>s.i==t.dataset.i)))},true);
@@ -296,7 +306,7 @@ const merge=()=>{const near=Object.fromEntries(S.map(s=>[s.i,s.near]));
   S=BASE.flatMap(b=>{const o=feed.overrides?.[b.i]||{};if(o.closedForGood)return[];const s={...b,near:near[b.i]||b.near};
     if(+o.r>0&&+o.r<=5)s.r=+o.r;if(+o.c>=0&&o.c!=null)s.c=+o.c;if(okH(o.h))s.h=o.h;if(typeof o.p=='string')s.p=o.p;return[s]});
   picked=picked.filter(i=>S.some(s=>s.i==i))};
-const getFeed=async()=>{try{const f=await J('feed.json?t='+Math.floor(Date.now()/6e5));if(f&&typeof f=='object'&&f.checkedAt!=feed.checkedAt){feed={special:{},overrides:{},...f};merge();touch()}}catch{}};
+const getFeed=async()=>{try{const f=await J('feed.json?t='+Math.floor(Date.now()/6e5));if(f&&typeof f=='object'&&f.checkedAt!=feed.checkedAt){feed={special:{},overrides:{},...f,holidays:(Array.isArray(f.holidays)?f.holidays:[]).filter(h=>h&&/^\d{4}-\d\d-\d\d$/.test(h.date)&&h.name)};merge();touch()}}catch{}};
 const API='https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/';
 const metres=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos(a*r),y=(c-a)*r;return Math.round(Math.hypot(x,y)*6371e3)};
 const applyPark=(k,at)=>{S.forEach(s=>{if(k[s.i])s.near=k[s.i]});parkAt=at};

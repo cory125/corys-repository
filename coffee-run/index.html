@@ -19,26 +19,27 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}a{color:#8f
 </style></head><body>
 <style>
 /* The truck photo is 1900 x 950 with the truck in the middle. --w is its drawn width, and everything on the truck is placed in % of it */
-header{--w:min(240vw,1300px);position:relative;height:calc(var(--w)*.452);overflow:hidden;background:#070c18}
-.rig{position:absolute;left:50%;top:0;width:var(--w);height:calc(var(--w)*.5);margin-left:calc(var(--w)*-.5);background:url(truck.jpg) center/100% 100%}
+header{--w:min(238vw,1300px);--t:clamp(46px,5vw,64px);position:relative;height:calc(var(--w)*.452 + var(--t));overflow:hidden;background:#070b16}
+.rig{position:absolute;left:50%;top:var(--t);width:var(--w);height:calc(var(--w)*.5);margin-left:calc(var(--w)*-.5);background:url(unimog.jpg) center/100% 100%}
 header::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(#1b1f2300,var(--bg))}
 @media(min-width:1300px){.rig{-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}}
 .bn{position:absolute;border-radius:50%;transform:translate(-50%,-50%);opacity:0;animation:fl 2.4s steps(1) infinite}
 .bl{background:radial-gradient(closest-side,#eaf5ff 0 5%,#3f97ffe6 13%,#1566ff66 38%,#1566ff00)}.rd{background:radial-gradient(closest-side,#fff0ee 0 5%,#ff2a2ae6 13%,#f0101866 38%,#f0101800)}
-.tp{width:19%;height:38%;top:11.8%}.gd{width:26%;height:13%;top:93%}
-.bl.tp{left:38.7%}.rd.tp{left:61.4%}.bl.gd{left:35%}.rd.gd{left:65%}.rd{animation-delay:1.2s}
+.bl.tp{left:42%;top:13.6%;width:17%;height:34%}.rd.tp{left:56.2%;top:14.9%;width:17%;height:34%}
+.bl.gr{left:42.9%;top:45%;width:8%;height:16%}.rd.gr{left:62.4%;top:45.9%;width:8%;height:16%}
+.bl.gd{left:38%}.rd.gd{left:61%}.gd{width:26%;height:12%;top:93%}.rd{animation-delay:1.2s}
 @keyframes fl{0%,11%{opacity:1}12%,18%{opacity:.12}19%,34%{opacity:1}35%,100%{opacity:0}}
-.ws{position:absolute;left:36%;top:22.8%;width:28.3%;height:20%;display:grid;align-content:center;justify-items:center;text-align:center;z-index:1}
-h1{font-size:calc(var(--w)*.0232);white-space:nowrap;text-shadow:0 1px 6px #000}
-#board{font:900 calc(var(--w)*.0212)/1.35 Doto,"Courier New",monospace;color:#ffb02e;text-shadow:0 0 12px #ff9a0088;white-space:nowrap}
-#live{font-size:max(12px,calc(var(--w)*.0115));color:#c9d3da;line-height:1.3}
+.ws{position:absolute;left:39.3%;top:18%;width:20.2%;height:14.6%;display:grid;align-content:center;text-align:center;transform:rotate(2.4deg);font:900 calc(var(--w)*.0225)/1.12 Doto,"Courier New",monospace;color:#ffb02e;text-shadow:0 0 12px #ff9a0099;white-space:nowrap}
+.ws span{display:block}
+h1{position:relative;z-index:1;text-align:center;padding-top:16px;font-size:clamp(27px,3.4vw,42px);white-space:nowrap}
+#live{margin:2px 0 0;text-align:center;font-size:14px;color:#aab3ba}
 .lead{margin:0;padding-top:14px;font-size:17px;font-weight:600;text-align:center}
 @media (prefers-reduced-motion:reduce){.bn{opacity:.75}}
 </style>
-<header><div class="rig" role="img" aria-label="Front of a red Queensland fire truck at night with its headlights and red and blue beacons on">
-<i class="bn bl tp"></i><i class="bn rd tp"></i><i class="bn bl gd"></i><i class="bn rd gd"></i></div>
-<div class="rig" style="background:none"><div class="ws"><h1>Roma Street coffee run</h1><b id="board">Starting up</b><span id="live" role="status"></span></div></div></header>
-<p class="lead w" id="sum"></p>
+<header><div class="rig" role="img" aria-label="Front of a red Unimog fire truck at night with its light bar, spotlights and red and blue beacons on">
+<i class="bn bl tp"></i><i class="bn rd tp"></i><i class="bn bl gr"></i><i class="bn rd gr"></i><i class="bn bl gd"></i><i class="bn rd gd"></i></div>
+<div class="rig" style="background:none"><div class="ws" id="board">Starting up</div></div><h1>Roma Street coffee run</h1></header>
+<p class="lead w" id="sum"></p><p class="w" id="live" role="status"></p>
 
 <style>
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
@@ -128,7 +129,6 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;st
 <div class="foot">
 <p><b>Roadworks</b> on a shop's street come live from Brisbane City Council's planned road occupancies.</p>
 <p>Only shops rated 4.5 or higher on Google are shown. A shop drops off or comes back when its rating changes. <b>Hours and ratings</b> come from Google Maps and are rechecked a few shops at a time each day, so any one shop can be several days old. Queensland public holidays are built in: closures show once a shop confirms them, and unconfirmed shops are marked. Tap “Photos and live rating” to be sure. Distances are straight lines from the station. This is an unofficial crew tool.</p>
-<p>Truck photo: <a href="https://commons.wikimedia.org/wiki/File:QLD_Fire_%5E_Rescue_Scania_pumper_-_Flickr_-_Highway_Patrol_Images_(2).jpg">Highway Patrol Images</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>. Edited: night background, lights and number plate.</p>
 </div>
 </main>
 <nav aria-label="Main"><div><a href="#browse"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Browse</a><a href="#search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Search</a><a href="#spin-wheel"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>Spin</a></div></nav>
@@ -185,7 +185,7 @@ const nice=d=>{const t=new Date(d+'T00:00:00Z');return DAYS[(t.getUTCDay()+6)%7]
 const soon=n=>(feed.holidays||[]).filter(h=>h.date>=iso()&&h.date<=iso(Date.now()+n*864e5)).sort((a,b)=>a.date<b.date?-1:1);
 const banner=()=>{const H=soon(14),e=$('hol');e.hidden=!H.length;if(!H.length)return;const h=H[0],q=S.map(s=>feed.special?.[h.date]?.[s.i]).filter(Boolean),c=q.filter(x=>x=='closed').length,td=h.date==iso();
   e.innerHTML=`<b>${td?'Today is a public holiday':'Public holiday coming up'}:</b> ${E(h.name)}${td?'':', '+nice(h.date)}. ${q.length?`${c} ${c==1?'shop':'shops'} confirmed closed, ${q.length-c} confirmed open, ${S.length-q.length} not confirmed.`:'No shop has confirmed its hours yet.'} Many cafes add a surcharge.`};
-const board=()=>{banner();const n=S.filter(s=>status(s).o).length,{m}=now();$('board').textContent=`${n} open now, ${T(m)}`;
+const board=()=>{banner();const n=S.filter(s=>status(s).o).length,{m}=now();$('board').innerHTML=`<span>${n} open now</span><span>${T(m)}</span>`;
   const c=Date.parse(feed.checkedAt||''),old=c&&Date.now()-c>3*864e5;
   $('live').textContent=c?`Hours updated ${when(c)}${old?', may be out of date':''}`:''};
 $('list').addEventListener('toggle',e=>{const t=e.target;if(t.open&&!t.querySelector('.d'))t.insertAdjacentHTML('beforeend',detail(S.find(s=>s.i==t.dataset.i)))},true);

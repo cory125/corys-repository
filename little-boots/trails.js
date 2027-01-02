@@ -131,7 +131,7 @@ const TRAILS=[
 // Map point for each walk (the falls, lookout, pools or car park), from OpenStreetMap, © OpenStreetMap contributors, ODbL.
 const AT={'slaughter-falls':[-27.47577,152.96179],'simpson-falls':[-27.46592,152.95304],turrbal:[-27.42387,152.90288],pitta:[-27.40241,152.79233],maiala:[-27.33359,152.76287],'greenes-falls':[-27.32276,152.76195],
 'natural-bridge':[-28.23079,153.24351],goomoolahra:[-28.22316,153.28486],'best-of-all':[-28.24297,153.2651],'twin-falls':[-28.22459,153.27412],'curtis-falls':[-27.92514,153.19292],'cedar-lookout':[-27.8942,153.1851],'cedar-pools':[-27.89332,153.18579],macdonald:[-27.9185,153.20461],
-'burleigh-ocean':[-28.09395,153.45664],'burleigh-rainforest':[-28.09395,153.45664],tallebudgera:[-28.10958,153.44425],currumbin:[-28.20475,153.3958],'binna-burra':[-28.1992,153.18768],'python-rock':[-28.22835,153.11914],'morans-falls':[-28.23177,153.12569],
+'burleigh-ocean':[-28.09318,153.45993],'burleigh-rainforest':[-28.09395,153.45664],tallebudgera:[-28.10958,153.44425],currumbin:[-28.20475,153.3958],'binna-burra':[-28.1992,153.18768],'python-rock':[-28.22835,153.11914],'morans-falls':[-28.23065,153.12479],
 'gardners-falls':[-26.75926,152.87356],buderim:[-26.67793,153.04746],'mary-cairncross':[-26.78104,152.88057],'picnic-creek':[-26.671,152.8695],'kondalilla-pools':[-26.67292,152.86517],'kondalilla-falls':[-26.67292,152.86517],wompoo:[-26.63041,152.84106],'noosa-palm':[-26.38381,153.09987],ngungun:[-26.89978,152.93501]};
 TRAILS.forEach(t=>t.at=AT[t.id]);
 // AllTrails pages known to exist. Other walks open a web search for the AllTrails page.

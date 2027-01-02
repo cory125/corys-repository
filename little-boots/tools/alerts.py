@@ -3,8 +3,8 @@ Usage: alerts.py OUT [PREVIOUS]   Fails (and writes nothing) if any feed can't b
 import datetime as dt, email.utils, html, json, re, sys, time, urllib.request
 import xml.etree.ElementTree as ET
 FEED = 'https://parks.qld.gov.au/xml/rss/parkalerts-%s.xml'
-REGIONS = ['brisbane', 'gold-coast', 'sunshine-coast']
-PARKS = re.compile(r"Springbrook|Lamington|Tamborine|Burleigh Head|Tallebudgera|David Fleay|D.Aguilar|Kondalilla|Mapleton Falls|Noosa National|Glass House Mountains|Beerburrum and Beerwah", re.I)
+REGIONS = ['brisbane', 'gold-coast', 'sunshine-coast', 'southern-queensland-country']
+PARKS = re.compile(r"Springbrook|Lamington|Tamborine|Burleigh Head|Tallebudgera|David Fleay|D.Aguilar|Kondalilla|Mapleton Falls|Noosa National|Glass House Mountains|Beerburrum and Beerwah|Ravensbourne|Crows Nest|Bunya Mountains", re.I)
 WAIT = 20  # the crawl delay their robots.txt asks for
 MONTHS = 'january february march april may june july august september october november december'.split()
 TZ = dt.timezone(dt.timedelta(hours=10))

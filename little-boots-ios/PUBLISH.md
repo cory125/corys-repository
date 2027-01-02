@@ -33,13 +33,13 @@ Then choose Product, Archive, Distribute App, App Store Connect.
 | Privacy policy | https://cory125.github.io/corys-repository/little-boots/#privacy |
 | Support page | https://github.com/cory125/corys-repository/issues |
 | App privacy | Review Apple's current definitions. The app has no accounts, ads or tracking and sends no data to you |
-| Keywords | hiking,waterfall,rainforest,gold coast,sunshine coast,family,swimming,trail,bushwalk,children |
+| Keywords | hiking,waterfall,rainforest,toowoomba,gold coast,sunshine coast,family,trail,bushwalk,toddler |
 
 **Description**
 
-> Short walks for children aged 5 to 10 and the adults who take them, around Brisbane, the Gold Coast and the Sunshine Coast. 30 walks with waterfalls, swimming spots and rainforest, each rated from easy to difficult.
+> Short walks for children aged 1 to 15 and the adults who take them, around Brisbane, the Gold Coast, the Sunshine Coast and Toowoomba. 49 walks with waterfalls, swimming spots and rainforest, each rated from easy to difficult.
 >
-> Every walk has a car park to start from, simple steps to follow and things to spot. Most have the track drawn on the map. See the forecast and park alerts before you leave, and your position on the map while you walk.
+> Every walk has a car park to start from, simple steps to follow and things to spot. Many have the track drawn on the map. See the forecast and park alerts before you leave, and your position on the map while you walk.
 >
 > Conditions change quickly. Always check official park alerts and signs, and supervise children closely near water and edges. Little Boots is an independent guide and is not made or endorsed by any government.
 
@@ -55,7 +55,7 @@ Ads, a price, subscriptions and paid listings all count. Do these first:
 
 1. **Forecast.** Buy an Open-Meteo plan and put the key in `src/config.js`. The free service is for non-commercial use only. A key inside an app can be found by others, so ask Open-Meteo how they want it protected. Apple WeatherKit is another option and is included with the developer account, but needs extra code.
 2. **Map.** Put a paid map provider's address in `src/config.js`. OpenStreetMap's server is run by volunteers and can be withdrawn from commercial apps without notice.
-3. **Website.** Move it off GitHub Pages if it becomes part of the business. Remove the Windy map from it and the Komoot figures too. Neither is in this app.
+3. **Website.** Move it off GitHub Pages if it becomes part of the business. Remove the Windy map from it too. It isn't in this app.
 4. **Privacy.** Update the privacy policy if you add ads, purchases or statistics. Australia's Children's Online Privacy Code starts on 10 December 2027.
 5. **Advice.** See a lawyer about the liability wording and the trademark, and an insurer about public liability, because people will take children into the bush using this app.
 

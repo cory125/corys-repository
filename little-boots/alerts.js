@@ -7,7 +7,12 @@ const PARK={turrbal:[/D.Aguilar/i,/turrbal|bellbird grove/i],pitta:[/D.Aguilar/i
 'curtis-falls':[/Tamborine/i,/curtis|joalah/i],'cedar-lookout':[/Tamborine/i,/cedar creek(?!.*rock pools?)/i],'cedar-pools':[/Tamborine/i,/cedar creek/i],macdonald:[/Tamborine/i,/macdonald/i],
 'burleigh-ocean':[/Burleigh Head/i,/ocean ?view/i],'burleigh-rainforest':[/Burleigh Head/i,/rainforest/i],tallebudgera:[/Tallebudgera|Fleay/i,/tallebudgera|boardwalk/i],
 'binna-burra':[/Lamington/i,/rainforest circuit/i],'python-rock':[/Lamington/i,/python/i],'morans-falls':[/Lamington/i,/moran/i],
-'picnic-creek':[/Kondalilla/i,/picnic creek/i],'kondalilla-pools':[/Kondalilla/i,/rock ?pool|kondalilla falls|picnic creek/i],'kondalilla-falls':[/Kondalilla/i,/falls/i],wompoo:[/Mapleton Falls/i,/wompoo|falls lookout/i],'noosa-palm':[/Noosa National/i,/palm grove/i],ngungun:[/Glass House Mountains/i,/ngungun/i]};
+'picnic-creek':[/Kondalilla/i,/picnic creek/i],'kondalilla-pools':[/Kondalilla/i,/rock ?pool|kondalilla falls|picnic creek/i],'kondalilla-falls':[/Kondalilla/i,/falls/i],wompoo:[/Mapleton Falls/i,/wompoo|falls lookout/i],'noosa-palm':[/Noosa National/i,/palm grove/i],ngungun:[/Glass House Mountains/i,/ngungun/i],
+'crows-falls':[/Crows Nest/i,/falls|lookout|picnic|day.?use/i],'crows-pools':[/Crows Nest/i,/kauyoo|bottlebrush|cascades|pools?|falls|creek/i],koonin:[/Crows Nest/i,/koonin|falls|lookout/i],
+'cedar-block':[/Ravensbourne/i,/cedar block/i],'palm-creek':[/Ravensbourne/i,/palm creek|rainforest circuit|blackbean/i],
+'bunya-loop':[/Bunya Mountains/i,/bunya bunya|dandabah/i],'bunya-scenic':[/Bunya Mountains/i,/scenic circuit|dandabah|festoon|tim shea/i],kiangarow:[/Bunya Mountains/i,/kiangarow|burtons/i],'barker-creek':[/Bunya Mountains/i,/barker|paradise|dandabah/i],
+centenary:[/Lamington/i,/centenary|green mountains/i],tullawallal:[/Lamington/i,/tullawallal|border track/i],'box-forest':[/Lamington/i,/box forest|elabana|toolona|border track/i],
+'beerwah-view':[/Glass House Mountains/i,/beerwah/i],tibrogargan:[/Glass House Mountains/i,/tibrogargan/i],beerburrum:[/Glass House Mountains/i,/beerburrum/i]};
 const SHUT=/\bclos(?:ed|ure|ures|ing)\b|\bno access\b|\bdo not enter\b/i,MINOR=/toilet|amenit|bbq|barbecue|camp(?:ing|ground|site| site| area)|parking|traffic|noise|booking/i,OPEN=/re-?open|now open|remains? open/i;
 // Alerts read by a person on 2 January 2027 that close no walk in this guide. Tied to that version: any update makes the warning come back
 const CLEARED=['25064?v=13','27185?v=3'];

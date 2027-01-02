@@ -2,7 +2,7 @@
 <html lang="en-AU"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Roma Street coffee run</title>
-<meta name="claude:search" content="A coffee finder for a Brisbane fire crew: browse or search coffee shops rated 4.5 or higher within 4 km of the Roma Street station, with opening hours, ratings, live council parking signs and roadworks. A tyre-shaped wheel picks a shop at random and never repeats until all are picked. Styled like a red fire truck with aluminium locker shutters.">
+<meta name="claude:search" content="A coffee finder for a Brisbane fire crew: browse or search coffee shops rated 4.5 or higher within 4 km of the Roma Street station, with opening hours, ratings, public holiday closures and roadworks. A tyre-shaped wheel picks a shop at random and never repeats until all are picked. Opens on a photo of a red fire truck at night, front on, with its lights flashing.">
 <meta name="theme-color" content="#14171a">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Doto:wght@900&display=swap" rel="stylesheet">
@@ -18,81 +18,27 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}a{color:#8f
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{position:relative;height:clamp(330px,40vw,480px);overflow:hidden;background:#232b34}
-header>svg{position:absolute;inset:0;width:100%;height:100%}
-header .w{position:relative;padding-top:22px}
-h1{font-size:clamp(34px,5.4vw,62px);max-width:8.5em}
-header p{margin:8px 0 0;font-size:17px;color:#dbe2e8}
-.fl{animation:fl 2.2s steps(1) infinite}.fl.b{animation-delay:1.1s}
-@keyframes fl{0%,22%{opacity:1}23%,34%{opacity:.15}35%,50%{opacity:1}51%,100%{opacity:.12}}
+/* The truck photo is 1900 x 950 with the truck in the middle. --w is its drawn width, and everything on the truck is placed in % of it */
+header{--w:min(240vw,1300px);position:relative;height:calc(var(--w)*.452);overflow:hidden;background:#070c18}
+.rig{position:absolute;left:50%;top:0;width:var(--w);height:calc(var(--w)*.5);margin-left:calc(var(--w)*-.5);background:url(truck.jpg) center/100% 100%}
+header::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(#1b1f2300,var(--bg))}
+@media(min-width:1300px){.rig{-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}}
+.bn{position:absolute;border-radius:50%;transform:translate(-50%,-50%);opacity:0;animation:fl 2.4s steps(1) infinite}
+.bl{background:radial-gradient(closest-side,#eaf5ff 0 5%,#3f97ffe6 13%,#1566ff66 38%,#1566ff00)}.rd{background:radial-gradient(closest-side,#fff0ee 0 5%,#ff2a2ae6 13%,#f0101866 38%,#f0101800)}
+.tp{width:19%;height:38%;top:11.8%}.gd{width:26%;height:13%;top:93%}
+.bl.tp{left:38.7%}.rd.tp{left:61.4%}.bl.gd{left:35%}.rd.gd{left:65%}.rd{animation-delay:1.2s}
+@keyframes fl{0%,11%{opacity:1}12%,18%{opacity:.12}19%,34%{opacity:1}35%,100%{opacity:0}}
+.ws{position:absolute;left:36%;top:22.8%;width:28.3%;height:20%;display:grid;align-content:center;justify-items:center;text-align:center;z-index:1}
+h1{font-size:calc(var(--w)*.0232);white-space:nowrap;text-shadow:0 1px 6px #000}
+#board{font:900 calc(var(--w)*.0212)/1.35 Doto,"Courier New",monospace;color:#ffb02e;text-shadow:0 0 12px #ff9a0088;white-space:nowrap}
+#live{font-size:max(12px,calc(var(--w)*.0115));color:#c9d3da;line-height:1.3}
+.lead{margin:0;padding-top:14px;font-size:17px;font-weight:600;text-align:center}
+@media (prefers-reduced-motion:reduce){.bn{opacity:.75}}
 </style>
-<header>
-<svg viewBox="-700 0 1700 560" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Red fire truck with blue lights on a wet road at dusk">
-<defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2630"/><stop offset=".6" stop-color="#4a5663"/><stop offset="1" stop-color="#a98f83"/></linearGradient>
-<linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f45"/><stop offset="1" stop-color="#14171a"/></linearGradient>
-<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0434a"/><stop offset=".12" stop-color="#dc1724"/><stop offset=".62" stop-color="#b80d19"/><stop offset="1" stop-color="#6f060e"/></linearGradient>
-<linearGradient id="alu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f979d"/><stop offset=".3" stop-color="#dfe4e7"/><stop offset=".55" stop-color="#b5bcc1"/><stop offset=".8" stop-color="#eef1f3"/><stop offset="1" stop-color="#868e94"/></linearGradient>
-<pattern id="sl" width="20" height="9" patternUnits="userSpaceOnUse"><path d="M0 0h20v2H0z" fill="#fff" opacity=".35"/><path d="M0 7h20v2H0z" fill="#20262a" opacity=".55"/></pattern>
-<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb4c2"/><stop offset=".35" stop-color="#3b4955"/><stop offset="1" stop-color="#0f1519"/></linearGradient>
-<linearGradient id="blk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4046"/><stop offset="1" stop-color="#0c0e10"/></linearGradient>
-<radialGradient id="hub"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".5" stop-color="#a5adb3"/><stop offset=".85" stop-color="#5c646a"/><stop offset="1" stop-color="#2a3034"/></radialGradient>
-<radialGradient id="bl"><stop offset="0" stop-color="#e6f5ff"/><stop offset=".15" stop-color="#4aa8ff" stop-opacity=".9"/><stop offset="1" stop-color="#1673ff" stop-opacity="0"/></radialGradient>
-<radialGradient id="wl"><stop offset="0" stop-color="#fffbe8"/><stop offset=".2" stop-color="#fff1c2" stop-opacity=".7"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
-<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3cf" stop-opacity=".5"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></linearGradient>
-<linearGradient id="wet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3035" stop-opacity=".55"/><stop offset=".55" stop-color="#1a1e22" stop-opacity=".97"/><stop offset="1" stop-color="#14171a"/></linearGradient>
-<pattern id="chv" width="34" height="18" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><path d="M0 0h34v18H0z" fill="#f4f6f7"/><path d="M0 0h17v18H0z" fill="#e8f03a"/></pattern>
-<g id="wh"><circle r="47" fill="#0c0e0f"/><circle r="47" fill="none" stroke="#2c3236" stroke-width="5" stroke-dasharray="5 4"/><circle r="38" fill="none" stroke="#24292d" stroke-width="2"/><circle r="29" fill="url(#hub)"/><circle r="29" fill="none" stroke="#15191c" stroke-width="2"/><circle r="17" fill="#3c4449"/><circle r="17" fill="none" stroke="#c9d0d4" stroke-width="5" stroke-dasharray="4.5 6.2"/><circle r="9" fill="#d5101f"/><path d="M-5-5a7 7 0 0 1 9-1" stroke="#ff8d90" stroke-width="2" fill="none"/></g>
-<g id="truck">
-<path d="M70 420h850v22H70z" fill="#0d0f11"/>
-<path d="M62 262q0-14 14-14h566v176H62z" fill="url(#red)"/>
-<path d="M62 262q0-14 14-14h566v14z" fill="#f7f9fa"/><path d="M62 258h580v5H62z" fill="#aab2b8"/>
-<g stroke="#cfd5d9" stroke-width="5" fill="none"><path d="M82 234h540M100 234v14M190 234v14M280 234v14M370 234v14M460 234v14M550 234v14M612 234v14"/></g>
-<path d="M120 218h330v12H120z" fill="#b9c0c5"/><path d="M130 221h310v3H130z" fill="#5d666c"/>
-<g><path d="M78 274h150v104H78zM240 274h150v104H240zM402 274h130v104H402z" fill="url(#alu)"/><path d="M78 274h150v104H78zM240 274h150v104H240zM402 274h130v104H402z" fill="url(#sl)"/><path d="M78 274h150v104H78zM240 274h150v104H240zM402 274h130v104H402z" fill="none" stroke="#3d0408" stroke-width="3"/><path d="M84 366h138v7H84zM246 366h138v7H246zM408 366h118v7H408z" fill="#15191c"/></g>
-<path d="M544 274h88v104h-88z" fill="#15191c"/><path d="M544 274h88v5h-88z" fill="#eaf6ff"/>
-<g fill="#eef1f3" stroke="#737c82" stroke-width="3"><circle cx="564" cy="302" r="12"/><circle cx="594" cy="302" r="12"/><circle cx="620" cy="302" r="8"/></g><path d="M564 302l6-7M594 302l-4-8M620 302l3-5" stroke="#d5101f" stroke-width="2"/>
-<g fill="url(#hub)"><circle cx="566" cy="344" r="15"/><circle cx="606" cy="344" r="15"/></g><circle cx="566" cy="344" r="6" fill="#d5101f"/><circle cx="606" cy="344" r="6" fill="#2f7de0"/>
-<path d="M62 386h580v17H62z" fill="url(#chv)"/>
-<path d="M655 424V254q0-26 28-26h170q24 0 32 24l26 84q5 14 5 30v58z" fill="url(#red)"/>
-<path d="M683 228h170q24 0 32 24l2 6H655v-4q0-26 28-26z" fill="#f7f9fa"/>
-<path d="M850 262h34l25 80h-50q-9 0-9-10z" fill="url(#gl)"/><path d="M856 264h12l22 76h-14z" fill="#fff" opacity=".16"/>
-<path d="M764 264h74v72q0 6-6 6h-68z" fill="url(#gl)"/><path d="M670 264h74v78h-74z" fill="url(#gl)"/><path d="M676 264h20l-20 50zM770 264h22l-22 54z" fill="#fff" opacity=".2"/>
-<path d="M754 258v160M846 258v96l10 64M664 258v160" stroke="#5d050b" stroke-width="3" fill="none"/>
-<path d="M728 348h18v6h-18zM822 356h18v6h-18z" fill="#15191c"/><path d="M757 300v70" stroke="#e7ebed" stroke-width="4"/>
-<path d="M655 386h260l1 17H655z" fill="url(#chv)"/>
-<path d="M896 270h20q8 0 8 8v40q0 8-8 8h-10z" fill="url(#blk)"/>
-<path d="M872 404h52q8 0 8 9v22q0 9-9 9h-51z" fill="url(#blk)"/><path d="M896 366h20l2 18h-20z" fill="#fff8dc" stroke="#40474c" stroke-width="2"/>
-<text x="667" y="380" font-family="Barlow,sans-serif" font-weight="800" font-size="26" fill="#fff" letter-spacing="1">FIRE</text>
-<path d="M690 214h130v14H690z" fill="#10212f"/><path d="M694 216h36v10h-36zM780 216h36v10h-36z" fill="#3f9dff"/><path d="M736 216h38v10h-38z" fill="#e8f3fb"/>
-<path d="M70 236h24v10H70z" fill="#3f9dff"/>
-<path d="M122 424a48 48 0 0 1 96 0zM222 424a48 48 0 0 1 96 0zM732 424a52 52 0 0 1 104 0z" fill="#08090a"/>
-<use href="#wh" x="170" y="430"/><use href="#wh" x="270" y="430"/><use href="#wh" x="784" y="430"/>
-<path d="M330 404h300v26H330z" fill="url(#blk)"/><path d="M344 410h60v14h-60zM420 410h60v14h-60z" fill="#2b3136"/>
-</g></defs>
-<path d="M-700 0h1700v480H-700z" fill="url(#sky)"/>
-<g fill="#2a333d"><path d="M-700 420V250h90v-60h70v80h60v-130h80v150h50v-60h90v90h60V200h60v110h70v-70h90v100h80v-50h70v60h120v-90h80v60h100v-80h70v110h90v-60h70v130z"/></g>
-<g fill="#ffcf7a" opacity=".55"><path d="M-590 210h6v8h-6zM-570 240h6v8h-6zM-460 170h6v8h-6zM-440 210h6v8h-6zM-430 180h6v8h-6zM-180 230h6v8h-6zM-160 260h6v8h-6zM40 180h6v8h-6zM570 190h6v8h-6zM960 250h6v8h-6z"/></g>
-<path d="M-700 400h1700v76H-700z" fill="#20272d"/>
-<path d="M-700 472h1700v88H-700z" fill="url(#road)"/>
-<g transform="translate(0 954) scale(1 -1)" opacity=".7"><use href="#truck"/></g>
-<path d="M-700 477h1700v83H-700z" fill="url(#wet)"/>
-<path d="M-700 528h120v6h-120zM-460 528h120v6h-120zM-220 528h120v6h-120zM20 528h120v6H20zM260 528h120v6H260zM500 528h120v6H500zM740 528h120v6H740z" fill="#d9dde0" opacity=".5"/>
-<use href="#truck"/>
-<path d="M908 372l92-14v90z" fill="url(#beam)"/><circle cx="908" cy="376" r="46" fill="url(#wl)"/>
-<g class="fl"><circle cx="712" cy="220" r="78" fill="url(#bl)"/><ellipse cx="712" cy="520" rx="90" ry="16" fill="url(#bl)" opacity=".6"/></g>
-<g class="fl b"><circle cx="798" cy="220" r="78" fill="url(#bl)"/><circle cx="82" cy="240" r="52" fill="url(#bl)"/><ellipse cx="798" cy="520" rx="90" ry="16" fill="url(#bl)" opacity=".6"/></g>
-</svg>
-<div class="w"><h1>Roma Street coffee run</h1><p id="sum"></p></div></header>
-
-<style>
-.led{background:#050607;border-block:3px solid #30363b}
-.led .w{padding-block:10px;display:flex;flex-wrap:wrap;gap:0 24px;align-items:baseline;justify-content:space-between}
-.led b{font:900 25px/1.3 Doto,"Courier New",monospace;color:var(--amber)}
-.led span{color:var(--soft);font-size:14px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#6c757c;margin-right:6px}.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
-</style>
-<div class="led"><div class="w"><b id="board">Starting up</b><span id="live" role="status"></span></div></div>
+<header><div class="rig" role="img" aria-label="Front of a red Queensland fire truck at night with its headlights and red and blue beacons on">
+<i class="bn bl tp"></i><i class="bn rd tp"></i><i class="bn bl gd"></i><i class="bn rd gd"></i></div>
+<div class="rig" style="background:none"><div class="ws"><h1>Roma Street coffee run</h1><b id="board">Starting up</b><span id="live" role="status"></span></div></div></header>
+<p class="lead w" id="sum"></p>
 
 <style>
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
@@ -135,9 +81,6 @@ select{max-width:100%;padding-right:8px}select option{background:#1c2125}
 <input id="q" type="search" placeholder="Name, street or suburb" aria-label="Search coffee shops" autocomplete="off" hidden>
 <div class="bar">
 <label class="c"><input type="checkbox" id="f-open"><span>Open now</span></label>
-<label class="c"><input type="checkbox" id="f-load"><span>Loading zone</span></label>
-<label class="c"><input type="checkbox" id="f-bus"><span>Bus stop</span></label>
-<label class="c"><input type="checkbox" id="f-street"><span>Street parking</span></label>
 <select id="f-sub" aria-label="Suburb"><option value="">All suburbs</option></select>
 <select id="f-km" aria-label="Distance"><option value="4">Within 4 km</option><option value="3">Within 3 km</option><option value="2">Within 2 km</option><option value="1">Within 1 km</option></select>
 <select id="f-sort" aria-label="Sort"><option value="d">Nearest first</option><option value="r">Top rated first</option><option value="n">A to Z</option></select>
@@ -161,7 +104,6 @@ select{max-width:100%;padding-right:8px}select option{background:#1c2125}
 <section id="spin" hidden>
 <div class="bar">
 <label class="c"><input type="checkbox" id="w-open" checked><span>Open now</span></label>
-<label class="c"><input type="checkbox" id="w-load"><span>Loading zone</span></label>
 <select id="w-km" aria-label="Wheel distance"><option value="4">Within 4 km</option><option value="3">Within 3 km</option><option value="2">Within 2 km</option><option value="1">Within 1 km</option></select>
 </div>
 <div class="g"><div class="wh"><svg viewBox="0 0 460 460" aria-hidden="true">
@@ -184,14 +126,14 @@ nav a[aria-current]{background:linear-gradient(#0c0f11,#22282c);box-shadow:inset
 nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 </style>
 <div class="foot">
-<p><b>Live parking and roadworks.</b> Parking signs and planned road occupancies come straight from Brisbane City Council's open data when you open the app, covering signs within about 130 m of each shop. Underground car parks are left out. The register doesn't show clearance, bay length or whether a space is free, so check the kerb.</p>
-<p>Under Queensland road rules bus zones are for buses only. They are listed because you asked for them; follow your service's own policy before stopping in one.</p>
+<p><b>Roadworks</b> on a shop's street come live from Brisbane City Council's planned road occupancies.</p>
 <p>Only shops rated 4.5 or higher on Google are shown. A shop drops off or comes back when its rating changes. <b>Hours and ratings</b> come from Google Maps and are rechecked a few shops at a time each day, so any one shop can be several days old. Queensland public holidays are built in: closures show once a shop confirms them, and unconfirmed shops are marked. Tap “Photos and live rating” to be sure. Distances are straight lines from the station. This is an unofficial crew tool.</p>
+<p>Truck photo: <a href="https://commons.wikimedia.org/wiki/File:QLD_Fire_%5E_Rescue_Scania_pumper_-_Flickr_-_Highway_Patrol_Images_(2).jpg">Highway Patrol Images</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>. Edited: night background, lights and number plate.</p>
 </div>
 </main>
 <nav aria-label="Main"><div><a href="#browse"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Browse</a><a href="#search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Search</a><a href="#spin-wheel"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>Spin</a></div></nav>
 <script>{
-let S=[],BASE=[],feed={special:{},overrides:{}},works=[],parkAt=0,view='browse';
+let S=[],BASE=[],feed={special:{},overrides:{}},works=[],view='browse';
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const mem={},store={get(k,f){try{const v=localStorage.getItem('rsc-'+k);return v?JSON.parse(v):f}catch{return k in mem?mem[k]:f}},set(k,v){mem[k]=v;try{localStorage.setItem('rsc-'+k,JSON.stringify(v))}catch{}}};
 // Google's Street View frame only loads when the page is hosted on the open web, such as GitHub Pages
@@ -213,33 +155,21 @@ const status=s=>{const{d,m}=now();if(!s.h)return{o:false,t:'Hours unknown'};
   for(let i=0;i<8;i++)for(const[a]of hrs(s,i)||[])if(i||a>m)return{o:false,t:'opens '+(i?(i==1?'tomorrow':DAYS[(d+i)%7])+' ':'')+T(a)+(unsure(s,i)?', but that’s a public holiday and not confirmed':'')};
   return{o:false,t:'all week, per Google'}};
 const oc=s=>{const x=status(s);return s.h&&x.u?`<span class="un">Usually open</span> ${x.t}. Public holiday hours not confirmed, call first`:s.h?`<span class="${x.o?'op':'cl'}">${x.o?'Open':'Closed'}</span> ${x.t}`:x.t};
-const has=(s,i)=>!!(s.near?s.near[i]:s.k&&s.k[i]);
 const title=x=>x.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase());
 const roadworks=s=>{const d=iso(),st=(s.t||'').toUpperCase(),su=(s.s||'').toUpperCase();return st?works.filter(w=>w.road_primary==st&&w.suburb==su&&w.start_date<=d&&w.end_date>=d):[]};
-const tags=s=>{const t=[];has(s,0)&&t.push('<i class="l">Loading zone</i>');has(s,2)&&t.push('<i>Street parking</i>');has(s,1)&&t.push('<i>Bus stop</i>');roadworks(s).length&&t.push('<i class="r">Roadworks</i>');return t.length?`<span class="tg">${t.join('')}</span>`:''};
-const times=d=>d?', '+E(d).split(',').map(x=>x.trim().replace(/^:/,'').replace(/:?-$/,'').replace(/([A-Z]):(?=\d|mid|noon)/i,'$1 ').replace(/\b(MON|TUE|WED|THU|FRI|SAT|SUN|DAILY|ALL OTHER TIMES|SCHOOLDAYS)\b/g,w=>w=='ALL OTHER TIMES'?'all other times':w[0]+w.slice(1).toLowerCase())).join(', '):'';
-const kind=t=>/^Loading Zone Comm/.test(t)?'commercial vehicles 20 min':/^Loading Zone - /.test(t)?'commercial 20 min, passengers 2 min':/^Loading/.test(t)?'':/No Limit/.test(t)?'no time limit':E(t.replace(/ Parallel/,'').replace(/^P (\d+) Minute$/,'$1 min').replace(/^1\/4P/,'15 min').replace(/^1\/2P/,'30 min').replace(/^(\d+)P/,'$1 hr'));
-const LAB=['Loading zone','Bus stop','Street parking'];
-const park=s=>{
-  if(s.near){const r=[0,2,1].filter(i=>s.near[i]).map(i=>{const q=s.near[i],k=i==1?'buses only':kind(q.t);return`<li><b>${LAB[i]}:</b> ${q.m} m away on ${E(title(q.s))}${k?', '+k:''}${i==1?'':times(q.d)}. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q.y},${q.x}">Show the spot</a></li>`});
-    return(r.length?`<ul>${r.join('')}</ul>`:'<p>No loading, bus or timed parking signs within 130 m. Unsigned kerb may still be usable.</p>')}
-  if(!s.k)return'<p>Waiting for the council’s parking signs. Street View shows the kerb meanwhile.</p>';
-  const r=[0,2,1].filter(i=>s.k[i]).map(i=>`<li><b>${LAB[i]}:</b> signed on ${E(s.t||'the street')} near the shop${i==1?', buses only':''}</li>`);
-  return r.length?`<ul>${r.join('')}</ul>`:'<p>No loading, bus or timed parking signs recorded on the shop’s street.</p>'};
+const tags=s=>roadworks(s).length?'<span class="tg"><i class="r">Roadworks</i></span>':'';
 const detail=s=>{const g='https://www.google.com/maps/',q=encodeURIComponent(s.n+' '+s.a),{d}=now(),rw=roadworks(s);
   return`<div class="d">${rw.slice(0,3).map(w=>`<p class="wk"><b>Roadworks on ${E(title(w.road_primary))}:</b> ${E(w.closure_type||'works').toLowerCase()}${w['1st_cross_street']?`, ${E(title(w['1st_cross_street']))}${w['2nd_cross_street']?' to '+E(title(w['2nd_cross_street'])):''}`:''}${w.start_time&&w.finish_time?`, ${E(w.start_time.slice(0,5))} to ${E(w.finish_time.slice(0,5))}`:''}, until ${E(w.end_date.split('-').reverse().join('/'))}</p>`).join('')}
-  <h4>Truck parking</h4><div class="pk">${park(s)}</div>
   ${EMB?`<iframe class="sv" title="Street View near ${E(s.n)}" loading="lazy" allowfullscreen src="https://www.google.com/maps?layer=c&cbll=${s.y},${s.x}&cbp=12,0,,0,0&output=svembed"></iframe>`:''}
-  <div class="go" style="margin-bottom:16px"><a class="b" target="_blank" rel="noopener" href="${g}@?api=1&map_action=pano&viewpoint=${s.y},${s.x}">See the kerb in Street View</a></div>
   <h4>Opening hours</h4>${s.h?`<dl class="hr">${DAYS.map((n,i)=>{const o=(i-d+7)%7,h=hrs(s,o)||[],sp=feed.special?.[iso(Date.now()+o*864e5)]?.[s.i];return`<dt class="${o?'':'now'}">${n}</dt><dd class="${o?'':'now'}">${h.length?h.map(([a,b])=>b-a>=1440?'24 hours':T(a)+' to '+T(b)).join(', '):'Closed'}${sp?' (special hours)':unsure(s,o)?' usually, public holiday not confirmed':''}</dd>`}).join('')}</dl>${soon(14).filter(x=>x.date>iso(Date.now()+6*864e5)).map(x=>{const v=feed.special?.[x.date]?.[s.i];return`<p><b>${E(x.name)}, ${nice(x.date)}:</b> ${v=='closed'?'closed':Array.isArray(v)?v.map(([a,b])=>T(a)+' to '+T(b)).join(', '):'not confirmed yet'}</p>`}).join('')}`:'<p>Not listed.</p>'}
   <p>${E(s.a)}${s.p?`<br><a href="tel:${E(s.p.replace(/\s/g,''))}">${E(s.p)}</a>`:''}</p>
   <div class="go"><a class="b p" target="_blank" rel="noopener" href="${g}dir/?api=1&origin=${encodeURIComponent('279 Roma St, Brisbane City QLD 4000')}&destination=${q}&destination_place_id=${encodeURIComponent(s.i)}&travelmode=driving">Directions</a><a class="b" target="_blank" rel="noopener" href="${g}search/?api=1&query=${q}&query_place_id=${encodeURIComponent(s.i)}">Photos and live rating</a></div></div>`};
 const head=s=>`<span><span class="g5" style="--v:${+s.r||0}">${s.r?s.r.toFixed(1):'–'}</span><small>${s.c?s.c.toLocaleString('en-AU'):''}</small></span><span><h3>${E(s.n)}</h3><span class="m">${E(s.s)}</span><span class="m st">${oc(s)}</span><span class="tt">${tags(s)}</span></span><span class="km">${s.d.toFixed(1)} km</span>`;
 
-const ids=['f-open','f-load','f-bus','f-street','f-sub','f-km','f-sort','w-open','w-load','w-km'];
+const ids=['f-open','f-sub','f-km','f-sort','w-open','w-km'];
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g,'');
 const pick=()=>{const q=view=='search'?norm($('q').value).split(/\s+/).filter(Boolean):[],k=$('f-sort').value;
-  return S.filter(s=>s.d<=+$('f-km').value&&(!$('f-sub').value||s.s==$('f-sub').value)&&(!$('f-open').checked||status(s).o)&&(!$('f-load').checked||has(s,0))&&(!$('f-bus').checked||has(s,1))&&(!$('f-street').checked||has(s,2)))
+  return S.filter(s=>s.d<=+$('f-km').value&&(!$('f-sub').value||s.s==$('f-sub').value)&&(!$('f-open').checked||status(s).o))
     .filter(s=>{const h=norm(s.n+' '+s.a+' '+s.s+' '+(s.t||''));return q.every(w=>h.includes(w))})
     .sort(k=='r'?(a,b)=>b.r-a.r||b.c-a.c:k=='n'?(a,b)=>a.n.localeCompare(b.n):(a,b)=>a.d-b.d)};
 let shown='';
@@ -249,8 +179,7 @@ const draw=()=>{if(!S.length)return;const L=pick();shown=L.map(s=>s.i).join();
 // Update what is on screen without closing an open locker or reloading its Street View
 const touch=()=>{if(!S.length)return;
   if(pick().map(s=>s.i).join()!=shown&&!$('list').querySelector('[open]'))draw();
-  else $('list').querySelectorAll('.s').forEach(el=>{const s=S.find(x=>x.i==el.dataset.i);if(!s)return;el.querySelector('.st').innerHTML=oc(s);el.querySelector('.tt').innerHTML=tags(s);const p=el.querySelector('.pk');if(p)p.innerHTML=park(s)});
-  const w=$('win').dataset.i,p=$('win').querySelector('.pk');if(w&&p){const s=S.find(x=>x.i==w);if(s)p.innerHTML=park(s)}
+  else $('list').querySelectorAll('.s').forEach(el=>{const s=S.find(x=>x.i==el.dataset.i);if(!s)return;el.querySelector('.st').innerHTML=oc(s);el.querySelector('.tt').innerHTML=tags(s);});
   if(view=='spin'&&!busy)side();board()};
 const nice=d=>{const t=new Date(d+'T00:00:00Z');return DAYS[(t.getUTCDay()+6)%7]+' '+t.getUTCDate()+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][t.getUTCMonth()]};
 const soon=n=>(feed.holidays||[]).filter(h=>h.date>=iso()&&h.date<=iso(Date.now()+n*864e5)).sort((a,b)=>a.date<b.date?-1:1);
@@ -258,14 +187,14 @@ const banner=()=>{const H=soon(14),e=$('hol');e.hidden=!H.length;if(!H.length)re
   e.innerHTML=`<b>${td?'Today is a public holiday':'Public holiday coming up'}:</b> ${E(h.name)}${td?'':', '+nice(h.date)}. ${q.length?`${c} ${c==1?'shop':'shops'} confirmed closed, ${q.length-c} confirmed open, ${S.length-q.length} not confirmed.`:'No shop has confirmed its hours yet.'} Many cafes add a surcharge.`};
 const board=()=>{banner();const n=S.filter(s=>status(s).o).length,{m}=now();$('board').textContent=`${n} open now, ${T(m)}`;
   const c=Date.parse(feed.checkedAt||''),old=c&&Date.now()-c>3*864e5;
-  $('live').innerHTML=`<i class="dot ${parkAt?'on':''}"></i>${parkAt?'Council signs checked '+when(parkAt):netFail?'Council feed unreachable, using saved signs':'Connecting to council feed'}${c?`. Hours updated ${when(c)}${old?', may be out of date':''}`:''}`};
+  $('live').textContent=c?`Hours updated ${when(c)}${old?', may be out of date':''}`:''};
 $('list').addEventListener('toggle',e=>{const t=e.target;if(t.open&&!t.querySelector('.d'))t.insertAdjacentHTML('beforeend',detail(S.find(s=>s.i==t.dataset.i)))},true);
 $('q').addEventListener('input',draw);
 
 // Wheel: a shop goes into "picked" the moment the spin starts, so it can't come up twice in a round
-let picked=store.get('picked',[]),rot=0,busy=false,netFail=false;
+let picked=store.get('picked',[]),rot=0,busy=false;
 const COL=['#c8101d','#eef1f3','#2a3035','#e8f03a'];
-const match=s=>s.d<=+$('w-km').value&&(!$('w-open').checked||status(s).o)&&(!$('w-load').checked||has(s,0));
+const match=s=>s.d<=+$('w-km').value&&(!$('w-open').checked||status(s).o);
 const pool=()=>S.filter(s=>!picked.includes(s.i)&&match(s));
 const rnd=n=>{const a=new Uint32Array(1),m=Math.floor(2**32/n)*n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -312,20 +241,9 @@ const merge=()=>{
   const e=$('f-sub'),v=e.value,o=[...new Set(S.map(s=>s.s))].sort();e.innerHTML='<option value="">All suburbs</option>'+o.map(x=>`<option>${E(x)}</option>`).join('');e.value=o.includes(v)?v:''};
 const getFeed=async()=>{try{const f=await J('feed.json?t='+Math.floor(Date.now()/6e5));if(f&&typeof f=='object'&&f.checkedAt!=feed.checkedAt){feed={special:{},overrides:{},...f,holidays:(Array.isArray(f.holidays)?f.holidays:[]).filter(h=>h&&/^\d{4}-\d\d-\d\d$/.test(h.date)&&h.name)};merge();touch()}}catch{}};
 const API='https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/';
-const metres=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos(a*r),y=(c-a)*r;return Math.round(Math.hypot(x,y)*6371e3)};
-const applyPark=(k,at)=>{[...BASE,...S].forEach(s=>{if(k[s.i])s.near=k[s.i]});parkAt=at};
-const getPark=async()=>{const c=store.get('signs',null);
-  if(c&&Date.now()-c.at<6*36e5&&BASE.every(s=>c.k[s.i])){applyPark(c.k,c.at);return touch()}
-  try{const w="(signcategory in ('Parallel Parking','Meter Parking','Pay By App Parking') or parkingrestrictiontype in ('Bus Zone','Bus Zone BCC','Loading Zone','Loading Zone Commercial Vehicle 20 Min. Max','Loading Zone - Passenger 2 Min. Max, Commercial Vehicles 20 Min. Max')) and within_distance(geo_point_2d,geom'POINT(153.01535 -27.46587)',4.2km)";
-    const R=await J(API+'parking-sign-locations/exports/json?select='+encodeURIComponent('street,parkingrestrictiontype,parkingrestrictiondaysandtimes,geo_point_2d')+'&where='+encodeURIComponent(w),45000);
-    if(!Array.isArray(R)||R.length<500)throw Error('short');
-    const k={};BASE.forEach(s=>k[s.i]=[null,null,null]);
-    for(const q of R){const g=q.geo_point_2d,t=q.parkingrestrictiontype||'';if(!g)continue;const i=/^Loading/.test(t)?0:/^Bus/.test(t)?1:2;
-      for(const s of BASE){if(Math.abs(s.y-g.lat)>.0013||Math.abs(s.x-g.lon)>.0014)continue;const m=metres(s.y,s.x,g.lat,g.lon);if(m<=130&&(!k[s.i][i]||m<k[s.i][i].m))k[s.i][i]={m,s:q.street||'the street',t,d:q.parkingrestrictiondaysandtimes,y:+g.lat.toFixed(6),x:+g.lon.toFixed(6)}}}
-    netFail=false;const at=Date.now();applyPark(k,at);store.set('signs',{at,k})}
-  catch{netFail=true;if(c)applyPark(c.k,c.at)}touch()};
 const getWorks=async()=>{try{const r=await J(API+'planned-temporary-road-occupancies/exports/json?select='+encodeURIComponent('start_date,end_date,road_primary,`1st_cross_street`,`2nd_cross_street`,suburb,closure_type,start_time,finish_time'));if(Array.isArray(r)){works=r.filter(w=>w.road_primary&&w.start_date&&w.end_date);touch()}}catch{}};
-const sync=()=>{getFeed();if(Date.now()-parkAt>6*36e5)getPark();getWorks()};
+const sync=()=>{getFeed();getWorks()};
+try{localStorage.removeItem('rsc-signs')}catch{}
 route();
 J('shops.json').then(d=>{BASE=d;merge();
   const sv=store.get('set',{});ids.forEach(i=>{const e=$(i);if(i in sv){if(e.type=='checkbox')e.checked=sv[i];else{e.value=sv[i];if(e.selectedIndex<0)e.selectedIndex=0}}});

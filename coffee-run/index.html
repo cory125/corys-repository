@@ -2,7 +2,7 @@
 <html lang="en-AU"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Roma Street coffee run</title>
-<meta name="claude:search" content="A coffee finder for a Brisbane fire crew: browse or search coffee shops within 4 km of the Roma Street station, with opening hours, ratings, live council parking signs and roadworks. A tyre-shaped wheel picks a shop at random and never repeats until all are picked. Styled like a red fire truck with aluminium locker shutters.">
+<meta name="claude:search" content="A coffee finder for a Brisbane fire crew: browse or search coffee shops rated 4.5 or higher within 4 km of the Roma Street station, with opening hours, ratings, live council parking signs and roadworks. A tyre-shaped wheel picks a shop at random and never repeats until all are picked. Styled like a red fire truck with aluminium locker shutters.">
 <meta name="theme-color" content="#14171a">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Doto:wght@900&display=swap" rel="stylesheet">
@@ -186,7 +186,7 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;st
 <div class="foot">
 <p><b>Live parking and roadworks.</b> Parking signs and planned road occupancies come straight from Brisbane City Council's open data when you open the app, covering signs within about 130 m of each shop. Underground car parks are left out. The register doesn't show clearance, bay length or whether a space is free, so check the kerb.</p>
 <p>Under Queensland road rules bus zones are for buses only. They are listed because you asked for them; follow your service's own policy before stopping in one.</p>
-<p><b>Hours and ratings</b> come from Google Maps and are rechecked a few shops at a time each day, so any one shop can be several days old. Queensland public holidays are built in: closures show once a shop confirms them, and unconfirmed shops are marked. Tap “Photos and live rating” to be sure. Distances are straight lines from the station. This is an unofficial crew tool.</p>
+<p>Only shops rated 4.5 or higher on Google are shown. A shop drops off or comes back when its rating changes. <b>Hours and ratings</b> come from Google Maps and are rechecked a few shops at a time each day, so any one shop can be several days old. Queensland public holidays are built in: closures show once a shop confirms them, and unconfirmed shops are marked. Tap “Photos and live rating” to be sure. Distances are straight lines from the station. This is an unofficial crew tool.</p>
 </div>
 </main>
 <nav aria-label="Main"><div><a href="#browse"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Browse</a><a href="#search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Search</a><a href="#spin-wheel"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>Spin</a></div></nav>
@@ -302,30 +302,32 @@ addEventListener('hashchange',()=>{route();scrollTo(0,view=='browse'?0:document.
 // --- live data ---
 const J=async(u,ms=20000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal,cache:'no-cache'});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}};
 const okH=h=>Array.isArray(h)&&h.length==7&&h.every(d=>Array.isArray(d)&&d.every(x=>Array.isArray(x)&&x.length==2&&x.every(Number.isFinite)));
-const merge=()=>{const near=Object.fromEntries(S.map(s=>[s.i,s.near]));
-  S=BASE.flatMap(b=>{const o=feed.overrides?.[b.i]||{};if(o.closedForGood)return[];const s={...b,near:near[b.i]||b.near};
-    if(+o.r>0&&+o.r<=5)s.r=+o.r;if(+o.c>=0&&o.c!=null)s.c=+o.c;if(okH(o.h))s.h=o.h;if(typeof o.p=='string')s.p=o.p;return[s]});
-  picked=picked.filter(i=>S.some(s=>s.i==i))};
+// Only shops at or above this Google rating are shown. It is applied to the latest rating, so shops come and go as ratings change
+const MIN=4.5;
+const merge=()=>{
+  S=BASE.flatMap(b=>{const o=feed.overrides?.[b.i]||{};if(o.closedForGood)return[];const s={...b};
+    if(+o.r>0&&+o.r<=5)s.r=+o.r;if(+o.c>=0&&o.c!=null)s.c=+o.c;if(okH(o.h))s.h=o.h;if(typeof o.p=='string')s.p=o.p;return s.r>=MIN?[s]:[]});
+  picked=picked.filter(i=>S.some(s=>s.i==i));
+  $('sum').textContent=`${S.length} shops rated ${MIN} or higher, within 4 km`;
+  const e=$('f-sub'),v=e.value,o=[...new Set(S.map(s=>s.s))].sort();e.innerHTML='<option value="">All suburbs</option>'+o.map(x=>`<option>${E(x)}</option>`).join('');e.value=o.includes(v)?v:''};
 const getFeed=async()=>{try{const f=await J('feed.json?t='+Math.floor(Date.now()/6e5));if(f&&typeof f=='object'&&f.checkedAt!=feed.checkedAt){feed={special:{},overrides:{},...f,holidays:(Array.isArray(f.holidays)?f.holidays:[]).filter(h=>h&&/^\d{4}-\d\d-\d\d$/.test(h.date)&&h.name)};merge();touch()}}catch{}};
 const API='https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/';
 const metres=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos(a*r),y=(c-a)*r;return Math.round(Math.hypot(x,y)*6371e3)};
-const applyPark=(k,at)=>{S.forEach(s=>{if(k[s.i])s.near=k[s.i]});parkAt=at};
+const applyPark=(k,at)=>{[...BASE,...S].forEach(s=>{if(k[s.i])s.near=k[s.i]});parkAt=at};
 const getPark=async()=>{const c=store.get('signs',null);
-  if(c&&Date.now()-c.at<6*36e5&&S.every(s=>c.k[s.i])){applyPark(c.k,c.at);return touch()}
+  if(c&&Date.now()-c.at<6*36e5&&BASE.every(s=>c.k[s.i])){applyPark(c.k,c.at);return touch()}
   try{const w="(signcategory in ('Parallel Parking','Meter Parking','Pay By App Parking') or parkingrestrictiontype in ('Bus Zone','Bus Zone BCC','Loading Zone','Loading Zone Commercial Vehicle 20 Min. Max','Loading Zone - Passenger 2 Min. Max, Commercial Vehicles 20 Min. Max')) and within_distance(geo_point_2d,geom'POINT(153.01535 -27.46587)',4.2km)";
     const R=await J(API+'parking-sign-locations/exports/json?select='+encodeURIComponent('street,parkingrestrictiontype,parkingrestrictiondaysandtimes,geo_point_2d')+'&where='+encodeURIComponent(w),45000);
     if(!Array.isArray(R)||R.length<500)throw Error('short');
-    const k={};S.forEach(s=>k[s.i]=[null,null,null]);
+    const k={};BASE.forEach(s=>k[s.i]=[null,null,null]);
     for(const q of R){const g=q.geo_point_2d,t=q.parkingrestrictiontype||'';if(!g)continue;const i=/^Loading/.test(t)?0:/^Bus/.test(t)?1:2;
-      for(const s of S){if(Math.abs(s.y-g.lat)>.0013||Math.abs(s.x-g.lon)>.0014)continue;const m=metres(s.y,s.x,g.lat,g.lon);if(m<=130&&(!k[s.i][i]||m<k[s.i][i].m))k[s.i][i]={m,s:q.street||'the street',t,d:q.parkingrestrictiondaysandtimes,y:+g.lat.toFixed(6),x:+g.lon.toFixed(6)}}}
+      for(const s of BASE){if(Math.abs(s.y-g.lat)>.0013||Math.abs(s.x-g.lon)>.0014)continue;const m=metres(s.y,s.x,g.lat,g.lon);if(m<=130&&(!k[s.i][i]||m<k[s.i][i].m))k[s.i][i]={m,s:q.street||'the street',t,d:q.parkingrestrictiondaysandtimes,y:+g.lat.toFixed(6),x:+g.lon.toFixed(6)}}}
     netFail=false;const at=Date.now();applyPark(k,at);store.set('signs',{at,k})}
   catch{netFail=true;if(c)applyPark(c.k,c.at)}touch()};
 const getWorks=async()=>{try{const r=await J(API+'planned-temporary-road-occupancies/exports/json?select='+encodeURIComponent('start_date,end_date,road_primary,`1st_cross_street`,`2nd_cross_street`,suburb,closure_type,start_time,finish_time'));if(Array.isArray(r)){works=r.filter(w=>w.road_primary&&w.start_date&&w.end_date);touch()}}catch{}};
 const sync=()=>{getFeed();if(Date.now()-parkAt>6*36e5)getPark();getWorks()};
 route();
 J('shops.json').then(d=>{BASE=d;merge();
-  $('sum').textContent=`${S.length} shops within 4 km of the station`;
-  $('f-sub').insertAdjacentHTML('beforeend',[...new Set(S.map(s=>s.s))].sort().map(x=>`<option>${E(x)}</option>`).join(''));
   const sv=store.get('set',{});ids.forEach(i=>{const e=$(i);if(i in sv){if(e.type=='checkbox')e.checked=sv[i];else{e.value=sv[i];if(e.selectedIndex<0)e.selectedIndex=0}}});
   route();board();sync();
   setInterval(touch,60e3);setInterval(sync,10*60e3);

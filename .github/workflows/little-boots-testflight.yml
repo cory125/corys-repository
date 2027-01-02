@@ -1,0 +1,55 @@
+# Signs the iPhone app and sends it to App Store Connect, where it appears in TestFlight.
+# Runs only when started by hand. Needs four secrets, explained in little-boots-ios/PUBLISH.md.
+name: Send Little Boots to Apple
+on:
+  workflow_dispatch:
+    inputs:
+      version: {description: 'Version people see, such as 1.0 or 1.1', default: '1.0', required: true}
+permissions: {contents: read}
+concurrency: {group: little-boots-testflight}
+jobs:
+  send:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    defaults: {run: {working-directory: little-boots-ios}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the four secrets are there
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          P8: ${{ secrets.ASC_KEY_P8 }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          ok=1
+          for n in TEAM:APPLE_TEAM_ID KEY:ASC_KEY_ID ISSUER:ASC_ISSUER_ID P8:ASC_KEY_P8; do v=${n%%:*}; [ -n "${!v}" ] || { echo "::error::The secret ${n#*:} is missing. See step 2 in PUBLISH.md."; ok=0; }; done
+          [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]] || { echo "::error::The version must look like 1.0"; ok=0; }
+          [[ -z "$P8" || "$P8" == *"BEGIN PRIVATE KEY"* ]] || { echo "::error::ASC_KEY_P8 must be everything inside the .p8 file, including the BEGIN and END lines."; ok=0; }
+          [ $ok = 1 ]
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - run: npm ci
+      - run: npm run sync
+      - name: Build
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" archive CODE_SIGNING_ALLOWED=NO MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" | tail -20
+      - name: Sign and send to Apple
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          set -o pipefail
+          umask 077; K="$RUNNER_TEMP/key.p8"; trap 'rm -f "$K"' EXIT; printf '%s\n' "$P8" > "$K"
+          O="$RUNNER_TEMP/export.plist"; plutil -create xml1 "$O"
+          plutil -insert method -string app-store-connect "$O"; plutil -insert destination -string upload "$O"
+          plutil -insert signingStyle -string automatic "$O"; plutil -insert teamID -string "$TEAM" "$O"
+          plutil -insert manageAppVersionAndBuildNumber -bool NO "$O"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist "$O" -exportPath "$RUNNER_TEMP/out" -allowProvisioningUpdates -authenticationKeyPath "$K" -authenticationKeyID "$KEY" -authenticationKeyIssuerID "$ISSUER"
+          echo "Sent. It shows in App Store Connect, under TestFlight, once Apple has processed it." >> "$GITHUB_STEP_SUMMARY"

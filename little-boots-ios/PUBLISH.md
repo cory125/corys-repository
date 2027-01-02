@@ -2,25 +2,42 @@
 
 The code here is the whole iPhone app. Its guide pages come from `../little-boots` (the live website), so a change there reaches the app at its next update.
 
-## 1. What you need
+## 1. Set up with Apple, once (Windows is fine)
 
-- An Apple Developer account (US$99 a year), in your name or your company's. The seller name on the App Store comes from it.
-- A Mac with Xcode 26 or later, and Node 24 from nodejs.org.
+1. Join the Apple Developer Program at https://developer.apple.com/programs/enroll/ and choose to continue on the web. It costs US$99 a year. As an individual, your legal name shows as the seller.
+2. At https://developer.apple.com/account/resources/identifiers add an App ID: type App, description `Little Boots`, bundle ID (explicit) `io.github.cory125.littleboots`. Tick no extra capabilities.
+3. At https://appstoreconnect.apple.com choose Apps, +, New App: iOS, name `Little Boots: Kids Hikes`, language English (Australia), the bundle ID above, SKU `littleboots`.
 
-## 2. Build it
+If Apple says the bundle ID is taken, pick another and change it in `capacitor.config.json` and in Xcode's project file too. It can't change after the first upload.
 
-```
-cd little-boots-ios
-npm ci
-npm run sync
-npm run open
-```
+## 2. Give GitHub permission to send the app, once
 
-In Xcode: choose the App target, then Signing & Capabilities, and pick your team. If Apple says the app ID `io.github.cory125.littleboots` is taken, change it there and in `capacitor.config.json`. It can't change after the first release.
+In App Store Connect: Users and Access, Integrations, App Store Connect API, Team Keys. Make a key with **Admin** access (a lower level can't sign apps). Download the `.p8` file. Apple lets you download it only once.
 
-Run it on your own iPhone first and walk a real track with it. Location has only been tested with simulated positions.
+This key has full control of your developer account. Never email it, paste it into a chat or save it in this repository. If it ever leaks, revoke it on the same page.
 
-Then choose Product, Archive, Distribute App, App Store Connect.
+Then open https://github.com/cory125/corys-repository/settings/secrets/actions and add four repository secrets:
+
+| Name | What goes in it |
+|---|---|
+| `ASC_KEY_P8` | Everything inside the `.p8` file, opened in Notepad, including the BEGIN and END lines |
+| `ASC_KEY_ID` | The Key ID beside your key |
+| `ASC_ISSUER_ID` | The Issuer ID above the list of keys |
+| `APPLE_TEAM_ID` | The Team ID at https://developer.apple.com/account under Membership details |
+
+### Send it
+
+Open https://github.com/cory125/corys-repository/actions/workflows/little-boots-testflight.yml, choose Run workflow and type the version. It takes roughly 15 minutes, longer when GitHub's Macs are busy. The app then shows under TestFlight in App Store Connect after Apple processes it.
+
+Install it on an iPhone with Apple's TestFlight app and walk a real track with it before releasing. Location has only been tested with simulated positions.
+
+### Store screenshots
+
+Open the latest finished "Little Boots iPhone build" at https://github.com/cory125/corys-repository/actions/workflows/little-boots-ios.yml and download `screenshots` at the bottom. Use numbers 1 to 6.
+
+### If you ever have a Mac
+
+With Xcode 26 and Node 24: `cd little-boots-ios`, `npm ci`, `npm run open`, pick your team under Signing & Capabilities, then Product, Archive, Distribute App.
 
 ## 3. App Store Connect
 

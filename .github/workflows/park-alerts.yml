@@ -1,0 +1,31 @@
+name: Update park alerts
+# Copies Queensland Parks' alerts to the live-data branch, which Little Boots reads. That branch keeps one commit only.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [little-boots/tools/alerts.py, .github/workflows/park-alerts.yml]
+permissions:
+  contents: write
+concurrency:
+  group: park-alerts
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir /tmp/live
+          git fetch -q --depth 1 origin live-data && git show FETCH_HEAD:alerts.json > /tmp/old.json || true
+          python3 little-boots/tools/alerts.py /tmp/live/alerts.json /tmp/old.json
+      - run: |
+          cd /tmp/live
+          git init -q -b live-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add alerts.json
+          git commit -qm "Park alerts"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live-data

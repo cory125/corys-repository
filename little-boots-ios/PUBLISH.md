@@ -53,7 +53,7 @@ Apple can still turn it down under guideline 4.2, which rejects apps that are to
 
 Ads, a price, subscriptions and paid listings all count. Do these first:
 
-1. **Forecast.** Buy an Open-Meteo plan and put the key in `src/config.js`. The free service is for non-commercial use only. A key inside an app can be found by others, so ask Open-Meteo how they want it protected. Apple WeatherKit is another option and is included with the developer account, but needs extra code.
+1. **Forecast.** Buy an Open-Meteo plan and put the key in `src/config.js`. The free service is for non-commercial use only. A key inside an app can be found by others, so ask Open-Meteo how they want it protected. Never save a paid key to this repository while it is public. Apple WeatherKit is another option and is included with the developer account, but needs extra code.
 2. **Map.** Put a paid map provider's address in `src/config.js`. OpenStreetMap's server is run by volunteers and can be withdrawn from commercial apps without notice.
 3. **Website.** Move it off GitHub Pages if it becomes part of the business. Remove the Windy map from it too. It isn't in this app.
 4. **Privacy.** Update the privacy policy if you add ads, purchases or statistics. Australia's Children's Online Privacy Code starts on 10 December 2027.

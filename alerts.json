@@ -1,0 +1,134 @@
+{
+ "checked": "2027-01-03T05:56:23+10:00",
+ "alerts": [
+  {
+   "id": "https://parks.qld.gov.au/park-alerts/27388?v=1",
+   "link": "https://parks.qld.gov.au/park-alerts/27388",
+   "title": "Twin Falls Circuit and Warrie Circuit Closed",
+   "text": "The Twin Falls Circuit and Warrie Circuit is temporarily closed due to an ongoing incident.",
+   "parks": [
+    "Springbrook National Park"
+   ],
+   "posted": "2027-01-01T16:02:58+10:00",
+   "applies": "1—5 January 2027",
+   "start": "2027-01-01",
+   "end": "2027-01-05",
+   "status": "A facility or feature within the park is closed"
+  },
+  {
+   "id": "https://parks.qld.gov.au/park-alerts/27386?v=1",
+   "link": "https://parks.qld.gov.au/park-alerts/27386",
+   "title": "Cedar Creek Falls Section - Increased Traffic and Congestion.",
+   "text": "The Cedar Creek Falls Section of Tamborine National Park is experiencing high visitor numbers, resulting in increased vehicle traffic and congestion, particularly during peak visitation periods.",
+   "parks": [
+    "Tamborine National Park"
+   ],
+   "posted": "2026-12-31T08:23:33+10:00",
+   "applies": "30 December 2026 to 8 February 2027",
+   "start": "2026-12-30",
+   "end": "2027-02-08",
+   "status": ""
+  },
+  {
+   "id": "https://parks.qld.gov.au/park-alerts/27364?v=1",
+   "link": "https://parks.qld.gov.au/park-alerts/27364",
+   "title": "Construction noise and heavy vehicle movements - Settlement and Purling Brook Falls Precincts",
+   "text": "Queensland Parks and Wildlife Service (QPWS) advises that planned construction works will be undertaken at the Settlement Day-use Area and Purling Brook Falls precincts in Springbrook National Park from Tuesday, 5 January to Friday, 2 April 2027, inclusive (weather permitting).",
+   "parks": [
+    "Gold Coast Hinterland Great Walk",
+    "Springbrook National Park"
+   ],
+   "posted": "2026-12-21T14:54:59+10:00",
+   "applies": "5 January to 2 April 2027",
+   "start": "2027-01-05",
+   "end": "2027-04-02",
+   "status": "A facility or feature within the park will be closed"
+  },
+  {
+   "id": "https://parks.qld.gov.au/park-alerts/25064?v=13",
+   "link": "https://parks.qld.gov.au/park-alerts/25064",
+   "title": "Severe Weather Damage - Tamborine National Park",
+   "text": "As a result of damage from Tropical Cyclone Alfred, some areas in Tamborine National Park are closed until declared safe.",
+   "parks": [
+    "Tamborine National Park"
+   ],
+   "posted": "2026-12-14T12:31:02+10:00",
+   "applies": "15 March 2025 to 25 June 2027",
+   "start": "2025-03-15",
+   "end": "2027-06-25",
+   "status": "A facility or feature within the park is closed"
+  },
+  {
+   "id": "https://parks.qld.gov.au/park-alerts/27286?v=1",
+   "link": "https://parks.qld.gov.au/park-alerts/27286",
+   "title": "Annual closure period for all Lamington bush camping areas",
+   "text": "Due to the annual closure period, all remote bush camping sites are closed from 1 December 2026 to 31 January 2027, to enable natural regeneration of the sites.",
+   "parks": [
+    "Gold Coast Hinterland Great Walk",
+    "Lamington National Park"
+   ],
+   "posted": "2026-11-26T09:45:57+10:00",
+   "applies": "26 November 2026 to 31 January 2027",
+   "start": "2026-11-26",
+   "end": "2027-01-31",
+   "status": "A facility or feature within the park is closed"
+  },
+  {
+   "id": "https://parks.qld.gov.au/park-alerts/27185?v=3",
+   "link": "https://parks.qld.gov.au/park-alerts/27185",
+   "title": "Planned Works and Closures for Purling Brook falls circuit and Settlement Day-Use Area",
+   "text": "Queensland Parks and Wildlife Service (QPWS) will be conducting a planned upgrade program at Springbrook National Park from 2 November 2026 to 15 February 2028 (weather permitting).",
+   "parks": [
+    "Gold Coast Hinterland Great Walk",
+    "Springbrook National Park"
+   ],
+   "posted": "2026-11-03T15:22:39+10:00",
+   "applies": "30 October 2026 to 30 September 2027",
+   "start": "2026-10-30",
+   "end": "2027-09-30",
+   "status": "A facility or feature within the park is closed"
+  },
+  {
+   "id": "https://parks.qld.gov.au/park-alerts/27001?v=1",
+   "link": "https://parks.qld.gov.au/park-alerts/27001",
+   "title": "Limited parking at Cedar Creek",
+   "text": "There is limited parking at Cedar Creek. The car park fills quickly particularly at weekends and on public holidays.",
+   "parks": [
+    "Tamborine National Park"
+   ],
+   "posted": "2026-09-21T07:34:06+10:00",
+   "applies": "21 September 2026 to 3 May 2027",
+   "start": "2026-09-21",
+   "end": "2027-05-03",
+   "status": ""
+  },
+  {
+   "id": "https://parks.qld.gov.au/park-alerts/26896?v=1",
+   "link": "https://parks.qld.gov.au/park-alerts/26896",
+   "title": "Glass House Mountains Lookout BBQ Closure",
+   "text": "Glass House Mountains Lookout day use area no longer has BBQ's facilities.",
+   "parks": [
+    "Beerburrum and Beerwah State Forests"
+   ],
+   "posted": "2026-08-20T10:27:41+10:00",
+   "applies": "20 August 2026 to 21 February 2027",
+   "start": "2026-08-20",
+   "end": "2027-02-21",
+   "status": "A facility or feature within the park is closed"
+  },
+  {
+   "id": "https://parks.qld.gov.au/park-alerts/26143?v=3",
+   "link": "https://parks.qld.gov.au/park-alerts/26143",
+   "title": "Toilets closed at Tallanbana trailhead",
+   "text": "Queensland Parks and Wildlife Service (QPWS) have determined that visitor amenities situated at the Tallanbana trailhead are not performing to optimum standards.",
+   "parks": [
+    "Springbrook National Park"
+   ],
+   "posted": "2026-07-01T17:02:07+10:00",
+   "applies": "23 January 2026 to 29 January 2027",
+   "start": "2026-01-23",
+   "end": "2027-01-29",
+   "status": "A facility or feature within the park is closed"
+  }
+ ]
+}

@@ -17,7 +17,7 @@ const TRAILS=[
  start:'Bellbird Grove picnic area, Mount Nebo Road',map:'Bellbird Grove, Enoggera Reservoir QLD',
  stops:[['car','Bellbird Grove','Look for the Turrbal circuit sign at the picnic area.'],['walk','Follow the loop','Keep to the signposted Turrbal circuit.'],['rest','Halfway rest','Stop for water and listen for birds.'],['picnic','Picnic finish','The loop ends back at the grove.']],
  watch:['Open forest gets hot. Go early in summer.'],spot:['A bird calling','A hollow in a tree','Animal tracks','A seed pod'],src:P+'daguilar/journeys'},
-{id:'pitta',name:'Pitta circuit',region:'Brisbane',place:'Boombana, Mt Nebo',scene:'forest',rating:2,age:5,km:1,time:'30 min',shape:'Loop',grade:'Grade 3',drive:45,feat:['rainforest'],water:null,pram:'No',toilet:'Check first',
+{id:'pitta',name:'Pitta circuit',region:'Brisbane',place:'Boombana, Mt Nebo',scene:'forest',rating:2,age:5,km:1,time:'30 min',shape:'Loop',grade:'Grade 3',drive:45,feat:['rainforest'],water:null,pram:'No',toilet:'Shown on the map, so likely',
  start:'Boombana picnic area, Mount Nebo Road',map:'Boombana picnic area, Mount Nebo QLD',
  stops:[['car','Boombana picnic area','Find the Pitta circuit sign.'],['tree','Into the rainforest','Keep to the 1 km loop.'],['tree','Giant strangler fig','It is thought to be more than 300 years old. Look up!'],['car','Back to the picnic area','Finish the loop.']],
  watch:['Tree roots are slippery after rain.'],spot:['The giant strangler fig','A noisy pitta hopping on the ground','Fungi on a log','A curly vine'],src:P+'daguilar/journeys'},
@@ -62,11 +62,11 @@ const TRAILS=[
  start:'MacDonald section, Wongawallan Road',map:'MacDonald Section, Tamborine National Park QLD',
  stops:[['car','MacDonald entrance','Picnic tables sit at the entrance. There are no toilets.'],['tree','Strangler figs','Follow the circuit under the figs.'],['tree','Palm groves','Walk among the piccabeen palms.'],['picnic','Back to the tables','Finish the loop.']],
  watch:['Use a toilet in town first.'],spot:['A strangler fig window','Red palm berries','A leaf with holes','A pademelon'],src:P+'tamborine/things-to-do'},
-{id:'burleigh-ocean',name:'Burleigh Oceanview track',region:'Gold Coast',place:'Burleigh Heads',scene:'coast',rating:1,age:5,km:2.4,time:'1 hour',shape:'There and back',grade:'Grade 2',drive:75,feat:[],water:null,pram:'Yes, with help',toilet:'Check first',
+{id:'burleigh-ocean',name:'Burleigh Oceanview track',region:'Gold Coast',place:'Burleigh Heads',scene:'coast',rating:1,age:5,km:2.4,time:'1 hour',shape:'There and back',grade:'Grade 2',drive:75,feat:[],water:null,pram:'Yes, with help',toilet:'Yes, at the highway car park',
  start:'Tallebudgera Creek end, off the Gold Coast Highway',map:'Burleigh Head National Park, Tallebudgera Creek entrance QLD',
  stops:[['car','Tallebudgera Creek','Start at the creek end of the headland.'],['coast','Echo Beach','A good rest stop beside the creek.'],['walk','Giant stone columns','Spot the six-sided rocks made by lava.'],['coast','Burleigh end','Turn around where the track meets town.'],['car','Back the same way','It is 1.2 km each way.']],
  watch:['Rocks can fall here. Don’t stop where signs say so, and stay off the boulders.','Keep well back from waves.'],spot:['A six-sided rock','A whale (June to October)','A brush-turkey mound','A surfer'],src:P+'burleigh-head/things-to-do'},
-{id:'burleigh-rainforest',name:'Burleigh rainforest circuit',region:'Gold Coast',place:'Burleigh Heads',scene:'forest',rating:2,age:6,km:2.3,time:'About 1 hour',shape:'Loop',grade:'Grade 3',drive:75,feat:['rainforest'],water:null,pram:'No, steps',toilet:'Check first',
+{id:'burleigh-rainforest',name:'Burleigh rainforest circuit',region:'Gold Coast',place:'Burleigh Heads',scene:'forest',rating:2,age:6,km:2.3,time:'About 1 hour',shape:'Loop',grade:'Grade 3',drive:75,feat:['rainforest'],water:null,pram:'No, steps',toilet:'Yes, at the highway car park',
  start:'Tallebudgera Creek end, off the Gold Coast Highway',map:'Burleigh Head National Park, Tallebudgera Creek entrance QLD',
  stops:[['car','Park entrance','Find the Rainforest circuit sign.'],['walk','Up the steps','Take the climb slowly.'],['tree','Over the headland','Rainforest right beside the sea.'],['coast','Ocean glimpses','Look for whales from June to October.'],['car','Down to the start','Finish the circuit.']],
  watch:['Boulder fall zone. Keep moving where the signs say so.'],spot:['A brush-turkey','A vine like a rope','The sea through the trees','A pandanus'],src:P+'burleigh-head/things-to-do'},
@@ -130,9 +130,51 @@ const TRAILS=[
 ];
 // Map point for each walk (the falls, lookout, pools or car park), from OpenStreetMap, © OpenStreetMap contributors, ODbL.
 const AT={'slaughter-falls':[-27.47577,152.96179],'simpson-falls':[-27.46592,152.95304],turrbal:[-27.42387,152.90288],pitta:[-27.40241,152.79233],maiala:[-27.33359,152.76287],'greenes-falls':[-27.32276,152.76195],
-'natural-bridge':[-28.23,153.241],goomoolahra:[-28.22316,153.28486],'best-of-all':[-28.24297,153.2651],'twin-falls':[-28.2211,153.2731],'curtis-falls':[-27.92514,153.19292],'cedar-lookout':[-27.8942,153.1851],'cedar-pools':[-27.8942,153.1851],macdonald:[-27.9185,153.20461],
-'burleigh-ocean':[-28.09395,153.45664],'burleigh-rainforest':[-28.09395,153.45664],tallebudgera:[-28.10958,153.44425],currumbin:[-28.20475,153.3958],'binna-burra':[-28.1953,153.18701],'python-rock':[-28.22835,153.11914],'morans-falls':[-28.23177,153.12569],
-'gardners-falls':[-26.75926,152.87356],buderim:[-26.67458,153.04706],'mary-cairncross':[-26.77721,152.87896],'picnic-creek':[-26.67292,152.86517],'kondalilla-pools':[-26.67292,152.86517],'kondalilla-falls':[-26.67292,152.86517],wompoo:[-26.63041,152.84106],'noosa-palm':[-26.38381,153.09987],ngungun:[-26.89978,152.93501]};
+'natural-bridge':[-28.23079,153.24351],goomoolahra:[-28.22316,153.28486],'best-of-all':[-28.24297,153.2651],'twin-falls':[-28.22459,153.27412],'curtis-falls':[-27.92514,153.19292],'cedar-lookout':[-27.8942,153.1851],'cedar-pools':[-27.89332,153.18579],macdonald:[-27.9185,153.20461],
+'burleigh-ocean':[-28.09395,153.45664],'burleigh-rainforest':[-28.09395,153.45664],tallebudgera:[-28.10958,153.44425],currumbin:[-28.20475,153.3958],'binna-burra':[-28.1992,153.18768],'python-rock':[-28.22835,153.11914],'morans-falls':[-28.23177,153.12569],
+'gardners-falls':[-26.75926,152.87356],buderim:[-26.67793,153.04746],'mary-cairncross':[-26.78104,152.88057],'picnic-creek':[-26.671,152.8695],'kondalilla-pools':[-26.67292,152.86517],'kondalilla-falls':[-26.67292,152.86517],wompoo:[-26.63041,152.84106],'noosa-palm':[-26.38381,153.09987],ngungun:[-26.89978,152.93501]};
 TRAILS.forEach(t=>t.at=AT[t.id]);
 // AllTrails pages known to exist. Other walks open a web search for the AllTrails page.
 const ALLTRAILS={'twin-falls':'https://www.alltrails.com/trail/australia/queensland/twin-falls-circuit','natural-bridge':'https://www.alltrails.com/parks/australia/queensland/springbrook-national-park','kondalilla-falls':'https://www.alltrails.com/parks/australia/queensland/kondalilla-national-park','picnic-creek':'https://www.alltrails.com/parks/australia/queensland/kondalilla-national-park','kondalilla-pools':'https://www.alltrails.com/parks/australia/queensland/kondalilla-national-park'};
+// Where to park, read from OpenStreetMap on 2 January 2027 (© OpenStreetMap contributors, ODbL). [name, point, tip]
+const PARKING={
+'slaughter-falls':[["J C Slaughter Falls picnic area, far end", [-27.47416, 152.96541], "Drive past the first parking bays to the end of the road."]],
+'simpson-falls':[["Simpson Falls picnic area, end of the road", [-27.46765, 152.95865], "More bays are along the road if this one is full."]],
+'turrbal':[["Bellbird Grove car park", [-27.4245, 152.90289], "The closest bays to the picnic area. More are further in."]],
+'pitta':[["Boombana car park, Mount Nebo Road", [-27.40212, 152.79253], "On a bend, so turn in and out slowly."]],
+'maiala':[["Maiala picnic area car park", [-27.33374, 152.76337], "The track starts at the far end. Turn in off Mount Glorious Road."]],
+'greenes-falls':[["Maiala picnic area car park", [-27.33374, 152.76337], "The track starts at the far end. Turn in off Mount Glorious Road."]],
+'natural-bridge':[["Natural Bridge car park", [-28.23006, 153.24139], "One-way loop. The track starts at the lower end."]],
+'goomoolahra':[["Goomoolahra picnic area", [-28.2241, 153.28488], "At the very end of Springbrook Road."]],
+'best-of-all':[["Best of All lookout car park", [-28.24029, 153.2669], "At the end of Repeater Station Road."]],
+'twin-falls':[["Canyon lookout, Canyon Parade", [-28.22098, 153.27277], "Street-side parking by the lookout."], ["Tallanbana picnic area, Springbrook Road", [-28.22476, 153.27102], "Closest to Twin Falls. Toilets closed until 29 January 2027."]],
+'curtis-falls':[["Dapsang Drive car park", [-27.9257, 153.19408], "The track starts beside the turning loop."]],
+'cedar-lookout':[["Cedar Creek Falls Road car park", [-27.89538, 153.18327], "Small, and it fills fast on weekends and holidays. Have a plan B."]],
+'cedar-pools':[["Cedar Creek Falls Road car park", [-27.89538, 153.18327], "Small, and it fills fast on weekends and holidays. Have a plan B."]],
+'macdonald':[["Wongawallan Road entrance", [-27.92029, 153.2053], "No car park is marked on the map. Look for legal roadside parking near the entrance."]],
+'burleigh-ocean':[["Park entrance car park, Gold Coast Highway", [-28.09707, 153.45569], "At the Tallebudgera Creek end. Toilets are beside it."], ["Goodwin Terrace car park, Burleigh end", [-28.09004, 153.45738], "At the beach end of the headland. Busy on weekends."]],
+'burleigh-rainforest':[["Park entrance car park, Gold Coast Highway", [-28.09707, 153.45569], "At the Tallebudgera Creek end. Toilets are beside it."], ["Goodwin Terrace car park, Burleigh end", [-28.09004, 153.45738], "At the beach end of the headland. Busy on weekends."]],
+'tallebudgera':[["David Fleay Wildlife Park car park", [-28.10958, 153.44425], "Off West Burleigh Road, on Loman Lane."]],
+'currumbin':[["Currumbin Rock Pools car park", [-28.20454, 153.39593], "Right beside Currumbin Creek Road. Keep hold of kids as they get out."]],
+'binna-burra':[["Binna Burra trailhead car park", [-28.19883, 153.18735], "At the end of Binna Burra Road, past the information centre."]],
+'python-rock':[["Roadside parking, Lamington National Park Road", [-28.22548, 153.12849], "The Python Rock and Morans Falls tracks start across the road. Hold hands and watch for cars."], ["Green Mountains car park", [-28.22995, 153.13388], "Bigger, near the visitor area. Use it if the roadside is full, then walk down the Centenary track."]],
+'morans-falls':[["Roadside parking, Lamington National Park Road", [-28.22548, 153.12849], "The Python Rock and Morans Falls tracks start across the road. Hold hands and watch for cars."], ["Green Mountains car park", [-28.22995, 153.13388], "Bigger, near the visitor area. Use it if the roadside is full, then walk down the Centenary track."]],
+'gardners-falls':[["Gardners Falls car park, Obi Lane South", [-26.75959, 152.87082], "At the end of the lane. Very busy in summer."]],
+'buderim':[["Harrys Lane car park", [-26.67085, 153.04772], "Off Lindsay Road, one way in and out. Toilets are near the boardwalk."]],
+'mary-cairncross':[["Mary Cairncross car park, Mountain View Road", [-26.78144, 152.88172], "Next to the picnic lawn and playground."]],
+'picnic-creek':[["Kondalilla Falls Road car park", [-26.67119, 152.87181], "The picnic area and toilets are 150 m downhill, with stairs."]],
+'kondalilla-pools':[["Kondalilla Falls Road car park", [-26.67119, 152.87181], "The picnic area and toilets are 150 m downhill, with stairs."]],
+'kondalilla-falls':[["Kondalilla Falls Road car park", [-26.67119, 152.87181], "The picnic area and toilets are 150 m downhill, with stairs."]],
+'wompoo':[["Mapleton Falls car park", [-26.631, 152.84151], "At the end of Mapleton Falls Road, steps from the lookout."]],
+'noosa-palm':[["Noosa National Park car park, Park Road", [-26.38177, 153.09862], "Small and usually full early. You can walk in along the coast from Hastings Street."]],
+'ngungun':[["Ngungun trailhead, Fullertons Road", [-26.90368, 152.93525], "The point is the start of the track. The map shows no separate car park, so follow the parking signs."]]};
+// Komoot route pages with their distance (km) and climb (m), read 2 January 2027
+const KOMOOT={'twin-falls':['https://www.komoot.com/smarttour/e2795775610/twin-falls-circuit',3.79,60],
+'natural-bridge':['https://www.komoot.com/smarttour/e3107323989/natural-bridge-circuit',1.12,30],
+'cedar-pools':['https://www.komoot.com/smarttour/e2833194370/cedar-creek-falls',1.15,30],
+'ngungun':['https://www.komoot.com/smarttour/e2794764759/mount-ngungun-summit-track',2.48,140],
+'kondalilla-falls':['https://www.komoot.com/smarttour/e2809706129/kondalilla-falls-circuit',4.63,160],
+'curtis-falls':['https://www.komoot.com/guide/3600780/easy-hikes-in-tamborine-national-park',1.13,30]};
+// Same page, but it joins both Burleigh walks, so no distance or climb
+KOMOOT['burleigh-ocean']=KOMOOT['burleigh-rainforest']=['https://www.komoot.com/smarttour/e2820086431/oceanview-track-rainforest-circuit'];
+TRAILS.forEach(t=>{t.park=PARKING[t.id];t.komoot=KOMOOT[t.id]});

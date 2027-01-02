@@ -57,6 +57,8 @@ nav a:focus-visible{outline-color:var(--wattle);outline-offset:-4px}
 .flag.may{color:#854606}.box.ok{background:#c9ead4}.als{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:12px}.als p{margin:3px 0 0;overflow-wrap:anywhere}.al strong{font-weight:700}.als.cards .al{background:#fff;padding:14px 16px 12px;border-radius:6px;border-left:8px solid var(--leaf)}.als.cards .l3{border-color:var(--berry)}.als.cards .l2{border-color:#c77a14}.dates{font-size:16px}
 .box.shut .plain a{color:#fff}.box .plain{margin-top:6px}details{margin:12px 0}summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}details .al{background:#fff;padding:12px 14px;border-radius:6px}
 @media(max-width:400px){nav a{letter-spacing:-.02em}}
+.parks{list-style:none;padding:0;margin:0;display:grid;gap:12px}.parks li{display:flex;gap:12px;background:#fff;border-radius:6px;padding:14px}.parks p{margin:2px 0 10px}
+.pk{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:6px;background:#0b57a4;color:#fff;font:900 20px/1 Overpass,system-ui,sans-serif;border:2px solid #fff}
 /* trail page */
 .art{height:clamp(170px,32vw,290px);width:100%;display:block}
 .back{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
@@ -137,43 +139,56 @@ function home(){const b=(k,v,n)=>`<button type="button" data-k="${k}" data-v="${
  rows();banner();app.querySelector('.filters').onclick=e=>{const d=e.target.dataset;if(!d.k)return;const v=d.k=='rating'?+d.v:d.v;F[d.k]=F[d.k]===v?(d.k=='rating'?0:d.k=='region'?'All':''):v;rows()};
  document.getElementById('clr').onclick=()=>{F={region:'All',rating:0,feat:''};rows()}}
 const ticks=(key,items)=>{const s=get(key);return `<ul class="ticks" data-t="${key}">${items.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}"${s[i]?' checked':''}>${x}</label></li>`).join('')}</ul>`};
-const apps=t=>{const[a,b]=t.at;return[['AllTrails',ALLTRAILS[t.id]||'https://www.google.com/search?q='+encodeURIComponent('AllTrails '+t.name+' '+t.place+' Queensland')],['CalTopo',`https://caltopo.com/map.html#ll=${a},${b}&z=16&b=mbt`],['Gaia GPS',`https://www.gaiagps.com/map/?loc=16/${b}/${a}`],['Google Maps',`https://www.google.com/maps/search/?api=1&query=${a},${b}`],['OpenStreetMap',`https://www.openstreetmap.org/?mlat=${a}&mlon=${b}#map=16/${a}/${b}`]]};
+const apps=t=>{const[a,b]=t.at;return[['AllTrails',ALLTRAILS[t.id]||'https://www.google.com/search?q='+encodeURIComponent('AllTrails '+t.name+' '+t.place+' Queensland')],['CalTopo',`https://caltopo.com/map.html#ll=${a},${b}&z=16&b=mbt`],['Komoot',t.komoot?t.komoot[0]:'https://www.google.com/search?q='+encodeURIComponent('Komoot '+t.name+' '+t.place+' Queensland')],['Gaia GPS',`https://www.gaiagps.com/map/?loc=16/${b}/${a}`],['Google Maps',`https://www.google.com/maps/search/?api=1&query=${a},${b}`],['OpenStreetMap',`https://www.openstreetmap.org/?mlat=${a}&mlon=${b}#map=16/${a}/${b}`]]};
 let M=null,watch=null;
-const endMap=()=>{if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;if(M)M.remove();M=null};
+function stopGps(){if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;const b=document.getElementById('me');if(b){b.textContent='Show where I am';b.setAttribute('aria-pressed','false')}}
+const endMap=()=>{stopGps();if(M)M.remove();M=null};
 function mkMap(){const A='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
  M=L.map('map',{scrollWheelZoom:false});M.attributionControl.setPrefix('');
  const s=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:A}).addTo(M),h=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:A+', style © OpenTopoMap (CC-BY-SA)'});
  L.control.layers({'Tracks and roads':s,'Hills and contours':h}).addTo(M);L.control.scale({imperial:false}).addTo(M);return M}
 const COL=['','#12703b','#94500a','#b3263a'];
 const dot=(at,r)=>L.circleMarker(at,{radius:13,color:'#fff',weight:4,fillColor:COL[r],fillOpacity:1});
-function locate(){const msg=document.getElementById('mapmsg');if(!navigator.geolocation){msg.textContent='This browser can’t share your location.';return}
- if(watch!=null)navigator.geolocation.clearWatch(watch);msg.textContent='Finding you…';let m,c,first=1;
- watch=navigator.geolocation.watchPosition(p=>{if(!M)return;const at=[p.coords.latitude,p.coords.longitude];if(!m){c=L.circle(at,{radius:p.coords.accuracy,color:'#6a3f97',weight:1}).addTo(M);m=L.circleMarker(at,{radius:9,color:'#fff',weight:3,fillColor:'#6a3f97',fillOpacity:1}).addTo(M)}m.setLatLng(at);c.setLatLng(at).setRadius(p.coords.accuracy);if(first){M.setView(at,16);first=0}msg.textContent='You are the purple dot, accurate to about '+Math.round(p.coords.accuracy)+' m.'},
- e=>{msg.textContent=e.code==1?'Location is turned off for this page. Allow it in your browser settings, then try again.':'Can’t find you yet. Move to open sky and try again.'},{enableHighAccuracy:true,timeout:20000})}
-function gpx(t){const x=`<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Little Boots" xmlns="http://www.topografix.com/GPX/1/1"><wpt lat="${t.at[0]}" lon="${t.at[1]}"><name>${t.name}</name><desc>Main spot on the walk. Start: ${t.start}</desc></wpt></gpx>`,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:'application/gpx+xml'}));a.download=t.id+'.gpx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
+const far=m=>m<1000?Math.max(10,Math.round(m/10)*10)+' m':m<1e4?(m/1000).toFixed(1)+' km':Math.round(m/1000)+' km';
+// Live dot. Updates as you walk; the same button stops it to save battery
+function locate(t){const msg=document.getElementById('mapmsg'),btn=document.getElementById('me');
+ if(watch!=null){stopGps();msg.textContent='Location is off. The purple dot shows where you last were.';return}
+ if(!navigator.geolocation){msg.textContent='This browser can’t share your location.';return}
+ const map=M;msg.textContent='Finding you. This can take a minute under trees.';btn.textContent='Stop location';btn.setAttribute('aria-pressed','true');
+ if(map.gps)map.gps.forEach(l=>l.remove());map.gps=null;let seen=0;
+ watch=navigator.geolocation.watchPosition(p=>{if(M!==map)return;const at=[p.coords.latitude,p.coords.longitude],acc=p.coords.accuracy;
+  if(!map.gps)map.gps=[L.circle(at,{radius:acc,color:'#6a3f97',weight:1,interactive:false}).addTo(map),L.circleMarker(at,{radius:9,color:'#fff',weight:3,fillColor:'#6a3f97',fillOpacity:1,interactive:false}).addTo(map)];
+  map.gps[0].setLatLng(at).setRadius(acc);map.gps[1].setLatLng(at);
+  const near=(t?[t]:TRAILS).map(x=>[x,map.distance(at,x.at)]).sort((a,b)=>a[1]-b[1])[0],cars=t?t.park.map(c=>[c,map.distance(at,c[1])]).sort((a,b)=>a[1]-b[1])[0]:null;
+  if(!seen){if(near[1]<3000)map.setView(at,16);else if(!t)map.fitBounds([at,near[0].at],{padding:[40,40],maxZoom:14})}
+  else if(near[1]<3000&&!map.getBounds().pad(-.1).contains(at))map.panTo(at);seen=1;
+  msg.textContent=(t?near[1]<3000||cars[1]<3000?`You are ${far(cars[1])} from the ${t.park.length>1?"nearest ":""}car park and ${far(near[1])} from the main spot, in a straight line.`:`You are ${far(cars[1])} away in a straight line, so you’re off this map.`:`Closest walk: ${near[0].name}, ${far(near[1])} away in a straight line.`)+(acc>100?` Weak signal, so this could be out by ${far(acc)}.`:` Accurate to about ${Math.max(1,Math.round(acc))} m.`)},
+ e=>{if(M!==map)return;if(e.code==1){stopGps();msg.textContent='Location is turned off for this page. Allow it in your browser or phone settings, then try again.'}
+  else msg.textContent=seen?'Signal lost. The purple dot shows where you last were.':'Can’t find you yet. Move to open sky. Still trying.'},{enableHighAccuracy:true,timeout:30000,maximumAge:5000})}
+function gpx(t){const w=(p,n,d)=>`<wpt lat="${p[0]}" lon="${p[1]}"><name>${esc(n)}</name><desc>${esc(d)}</desc></wpt>`,x=`<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Little Boots" xmlns="http://www.topografix.com/GPX/1/1">${w(t.at,t.name,'Main spot on the walk')}${t.park.map(p=>w(p[1],'Parking: '+p[0],p[2])).join('')}</gpx>`,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:'application/gpx+xml'}));a.download=t.id+'.gpx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
 function allMap(){app.innerHTML=`${nav('map')}<main class="wrap page" style="max-width:1040px"><h1>All trails on the map</h1><p>Green is easy, orange is moderate and red is difficult. Tap a dot to see the walk.</p><div class="map all" id="map"></div><div class="btns"><button class="btn" type="button" id="me">Show where I am</button></div><p id="mapmsg" role="status"></p></main>`;
  mkMap();const g={};TRAILS.forEach(t=>(g[t.at]=g[t.at]||[]).push(t));
  Object.values(g).forEach(a=>dot(a[0].at,Math.min(...a.map(t=>t.rating))).bindPopup(a.map(t=>`<a href="#${t.id}">${t.name}, ${RATE[t.rating].toLowerCase()}${shut(t)?', closed':''}</a>`).join('')).addTo(M));
- M.fitBounds(TRAILS.map(t=>t.at),{padding:[24,24]});document.getElementById('me').onclick=locate}
+ M.fitBounds(TRAILS.map(t=>t.at),{padding:[24,24]});document.getElementById('me').onclick=()=>locate()}
 function trail(t){const done=get('done')[t.id];
  app.innerHTML=`${scene(t.scene,'art')}<main class="wrap"><a class="back" href="#">All trails</a><article class="trail"><div>
  <h1>${t.name}</h1><p class="place">${t.place}, ${t.region}</p>${rate(t.rating,'big')}<p class="why">${WHY[t.rating]}</p>
  <div id="ta" aria-live="polite">${trailAlerts(t)}</div>
  ${t.note?`<div class="box note"><strong>Before you drive</strong>${t.note}</div>`:''}
- <dl class="facts">${[['Total distance',dist(t.km)],['Walking time',t.time],['Best for ages',t.age+' to 10'],['Route',t.shape],['Prams and wheels',t.pram],['Toilets',t.toilet],['Drive from Brisbane city','About '+drive(t.drive)],['Official track grade',t.grade]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
- <p><strong>Start at:</strong> ${t.start}</p>
- <div class="btns"><a class="btn go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(t.map)}">Directions to the start</a><a class="btn" href="#weather-${t.id}">Weather for this walk</a></div>
+ <dl class="facts">${[['Total distance',dist(t.km)],['Walking time',t.time],['Best for ages',t.age+' to 10'],['Route',t.shape],['Prams and wheels',t.pram],['Toilets',t.toilet],...(t.komoot&&t.komoot[2]?[['Climb','About '+t.komoot[2]+' m']]:[]),['Drive from Brisbane city','About '+drive(t.drive)],['Official track grade',t.grade]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+  <h2>Where to park</h2><ul class="parks">${t.park.map(p=>`<li><span class="pk" aria-hidden="true">P</span><div><strong>${p[0]}</strong><p>${p[2]}</p><a class="btn go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p[1]}">Drive here</a></div></li>`).join('')}</ul>
+ <div class="btns"><a class="btn" href="#weather-${t.id}">Weather for this walk</a></div>
  ${t.water=='swim'?'<div class="box water"><strong>In the water</strong>No lifeguards. An adult gets in first, checks the depth, then stays within arm’s reach. Stay out if the water is brown, fast or rising.</div>':t.water=='look'?'<div class="box water"><strong>Look, don’t swim</strong>Enjoy the water from the track or lookout on this walk.</div>':''}
- <h2>Find it on a map</h2><div class="map" id="map"></div><div class="btns"><button class="btn" type="button" id="me">Show where I am</button><button class="btn" type="button" id="gpx">Download map pin (GPX)</button></div><p id="mapmsg" role="status"></p>
+ <h2>Find it on a map</h2><div class="map" id="map"></div><div class="btns"><button class="btn" type="button" id="me">Show where I am</button><button class="btn" type="button" id="gpx">Download map pins (GPX)</button></div><p id="mapmsg" role="status"></p>
  <p>Open this spot in:</p><div class="btns">${apps(t).map(a=>`<a class="btn" target="_blank" rel="noopener" href="${esc(a[1])}">${a[0]}</a>`).join('')}</div>
- <p class="src" style="margin-top:0">The pin marks the main spot on this walk, not always the car park. Some apps need a free account. Download an offline map at home, because signal is patchy.</p>
+ <p class="src" style="margin-top:0">The blue P is parking and the coloured dot is the main spot on the walk. Some apps need a free account. Download an offline map at home, because signal is patchy.</p>
  <h2>Watch out for</h2><ul class="plain">${t.watch.map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <div><h2>Follow the trail</h2><ol class="path">${t.stops.map((s,i)=>`<li><svg class="seglet" viewBox="0 0 104 100" preserveAspectRatio="none" aria-hidden="true"><path d="${i%2?'M76 0C76 50 28 50 28 100':'M28 0C28 50 76 50 76 100'}" fill="none" stroke="#123f35" stroke-width="5" stroke-dasharray="1 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span class="pin ${s[0]}pin">${icon(s[0])}</span><div><h3>${s[1]}</h3><p>${s[2]}</p></div></li>`).join('')}</ol>
  <p class="src" style="margin-top:0">A simple guide to the stops, not a map to scale. Follow the signs on the track.</p>
  <h2>Can you spot?</h2>${ticks('spot-'+t.id,t.spot)}
  <div class="btns"><button class="btn" id="did" type="button" aria-pressed="${!!done}">${done?'We did it!':'Mark as done'}</button><button class="btn" id="share" type="button">Share this trail</button></div>
- <p class="src">Track details: <a target="_blank" rel="noopener" href="${esc(t.src)}">${t.srcName||'Queensland Parks'}</a>. Checked ${CHECKED}. Drive times, ages and the easy-to-difficult rating are this guide’s own estimates.</p></div></article></main>`;
- mkMap().setView(t.at,16);dot(t.at,t.rating).bindTooltip(t.name).addTo(M);document.getElementById('me').onclick=locate;document.getElementById('gpx').onclick=()=>gpx(t);
+ <p class="src">${t.komoot&&t.komoot[1]?`Komoot measures this walk at ${t.komoot[1]} km${t.komoot[2]?' with about '+t.komoot[2]+' m of climbing':''}. `:''}Track details: <a target="_blank" rel="noopener" href="${esc(t.src)}">${t.srcName||'Queensland Parks'}</a>. Checked ${CHECKED}. Drive times, ages and the easy-to-difficult rating are this guide’s own estimates.</p></div></article></main>`;
+ mkMap().fitBounds([t.at,...t.park.slice(0,1).map(p=>p[1])],{padding:[50,50],maxZoom:16});dot(t.at,t.rating).bindTooltip(t.name).addTo(M);t.park.forEach(p=>L.marker(p[1],{icon:L.divIcon({className:'pk',html:'P',iconSize:[32,32]}),title:'Parking: '+p[0],alt:'Parking: '+p[0]}).bindPopup(`<strong>${p[0]}</strong><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p[1]}">Drive here</a>`).addTo(M));document.getElementById('me').onclick=()=>locate(t);document.getElementById('gpx').onclick=()=>gpx(t);
  document.getElementById('did').onclick=e=>{const d=get('done'),v=!d[t.id];d[t.id]=v;set('done',d);e.target.setAttribute('aria-pressed',v);e.target.textContent=v?'We did it!':'Mark as done'};
  document.getElementById('share').onclick=async e=>{const u=location.href;try{if(navigator.share)await navigator.share({title:t.name,url:u});else{await navigator.clipboard.writeText(u);e.target.textContent='Link copied'}}catch(x){if(x.name!='AbortError')prompt('Copy this link',u)}}}
 function safety(){app.innerHTML=`${nav('safety')}<main class="wrap page"><h1>Stay safe out there</h1><div class="btns"><a class="btn go" href="#pack">Pack a bag checklist</a></div><div class="sos"><strong>Emergency: police, fire, ambulance</strong><br><a href="tel:000">Call 000</a><p>Weak signal? Try 000 anyway, or 112 from a mobile. The Emergency+ app shows your exact location.</p></div>

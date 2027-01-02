@@ -1,0 +1,13 @@
+name: Map lookup
+on: { push: { branches: [osm-lookup] } }
+permissions: { contents: write }
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sS --fail-with-body --max-time 200 -A "LittleBootsTrailGuide/1.0 (one-off; github.com/cory125/corys-repository)" --data-urlencode data@q.txt https://overpass-api.de/api/interpreter -o osm.json || { head -c 600 osm.json; exit 1; }
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add osm.json; git commit -qm "Map data"; git push -q

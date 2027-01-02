@@ -23,7 +23,7 @@ a{color:#07566f}button,input{font:inherit;color:inherit}button{cursor:pointer}
 .hero h1{font-size:clamp(42px,10vw,76px);letter-spacing:-.03em;color:var(--fig)}
 .hero p{max-width:22em;font-weight:700;color:var(--fig);margin-top:6px}
 nav{background:var(--fig)}nav .wrap{display:flex}
-nav a{flex:1;max-width:220px;text-align:center;color:#fff;text-decoration:none;font-weight:700;padding:15px 6px 12px;border-bottom:5px solid transparent}
+nav a{flex:1;max-width:220px;text-align:center;color:#fff;text-decoration:none;font-weight:700;padding:15px 2px 12px;border-bottom:5px solid transparent}
 nav a[aria-current]{border-color:var(--wattle)}
 nav a:focus-visible{outline-color:var(--wattle);outline-offset:-4px}
 .filters{padding:20px 0 6px}
@@ -47,6 +47,13 @@ nav a:focus-visible{outline-color:var(--wattle);outline-offset:-4px}
 .map .leaflet-control-layers,.map .leaflet-popup-content{font:500 16px/1.4 Overpass,"Trebuchet MS",system-ui,sans-serif}
 .leaflet-popup-content a{display:block;font-weight:700;padding:9px 0;min-height:44px}
 .map .leaflet-bar a{width:44px;height:44px;line-height:44px}
+.pick{display:block;font-weight:700;margin:16px 0 6px}select{font:inherit;font-weight:700;color:var(--ink);width:100%;min-height:50px;padding:8px 12px;border:2px solid var(--fig);border-radius:8px;background:#fff}
+.now{display:flex;align-items:center;gap:10px;margin:16px 0}.now svg{width:48px;flex:none}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 10px;margin:0 -4px}.days button{flex:1 0 82px;background:#fff;border:2px solid var(--leaf);border-radius:8px;padding:10px 4px 7px;display:grid;justify-items:center;line-height:1.25}.days svg{width:42px}.days span{font-weight:900;font-size:20px}.days small{font-size:14px}.days button[aria-pressed=true]{border-color:var(--fig);box-shadow:inset 0 0 0 2px var(--fig)}
+.verdict{color:#fff;padding:18px;border-radius:6px 26px 6px 6px;margin:12px 0}.page .verdict h2{margin:0 0 6px}.v1{background:#12603a}.v2{background:#854606}.v3{background:var(--berry)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:10px 8px 8px 0;border-bottom:2px solid var(--leaf);vertical-align:top}tbody th{font-weight:700}td{font-variant-numeric:tabular-nums}
+.windy{width:100%;height:min(70vh,480px);border:0;border-radius:6px 26px 6px 6px;background:var(--leaf);display:block}
+@media(max-width:400px){nav .wrap{padding:0 6px}nav a{font-size:16px}}
 /* trail page */
 .art{height:clamp(170px,32vw,290px);width:100%;display:block}
 .back{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
@@ -84,7 +91,7 @@ footer{background:var(--fig);color:#fff;padding:22px 0 max(26px,env(safe-area-in
 </style></head><body>
 <div id="app"></div>
 <footer><div class="wrap"><p>For children aged 5 to 10 with a capable adult in charge. Conditions change, so read the signs at the trailhead and follow them over this guide.</p><p style="margin-top:8px"><a href="https://parks.qld.gov.au/park-alerts">Today’s park alerts</a></p></div></footer>
-<script src="leaflet.js"></script><script src="trails.js"></script>
+<script src="leaflet.js"></script><script src="trails.js"></script><script src="weather.js"></script>
 <script>
 const app=document.getElementById('app'),ALERTS='https://parks.qld.gov.au/park-alerts';
 const RATE=['','Easy','Moderate','Difficult'];
@@ -107,7 +114,7 @@ coast:`<path fill="#a8dbe2" d="M0 0h320v200H0z"/><path fill="#0b6e8e" d="M0 92h3
 const scene=(k,c,crop)=>`<svg class="${c}" viewBox="${crop?'90 0 140 200':'0 20 320 160'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SC[k]}</svg>`;
 const IC={car:'<path d="M4 20v-6l3-7h14l3 7v6zM7 20v3M21 20v3"/><path d="M5 14h18"/>',sign:'<path d="M14 25V4M6 6h14l4 4-4 4H6z"/>',walk:'<path d="M9 5v9l-2 6h15q0-5-7-6V5zM7 24h15"/>',tree:'<path d="M14 25V13M14 16l-5-4M14 18l5-4M14 3q-9 1-9 9 0 5 5 5h8q5 0 5-5 0-8-9-9z"/>',fall:'<path d="M5 4h18M9 4v13M14 4v15M19 4v13M4 22q4-4 7 0t7 0 6 0"/>',water:'<path d="M3 10q4-4 7 0t7 0 8 0M3 16q4-4 7 0t7 0 8 0M3 22q4-4 7 0t7 0 8 0"/>',peak:'<path d="M3 23 11 7l5 9 3-4 6 11z"/>',picnic:'<path d="M3 10h22M7 10 4 24M21 10l3 14M4 17h20"/>',rest:'<path d="M10 4h8v4l2 4v12H8V12l2-4zM8 16h12"/>',coast:'<path d="M3 20q5-13 13-11 6 2 2 6-4 1-4-3M3 24h22"/>',art:'<path d="M9 25V13M9 13V6M13 13V4M17 13V6M21 15v-5M5 15l4 5M9 25h9q3-4 3-10V13H9"/>'};
 const icon=k=>`<svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
-const nav=cur=>`<nav aria-label="Main"><div class="wrap">${[['','Trails'],['map','Map'],['safety','Stay safe'],['pack','Pack']].map(([h,n])=>`<a href="#${h}"${h==cur?' aria-current="page"':''}>${n}</a>`).join('')}</div></nav>`;
+const nav=cur=>`<nav aria-label="Main"><div class="wrap">${[['','Trails'],['map','Map'],['weather','Weather'],['safety','Safety'],['pack','Pack']].map(([h,n])=>`<a href="#${h}"${h==cur?' aria-current="page"':''}>${n}</a>`).join('')}</div></nav>`;
 let F={region:'All',rating:0,feat:''},scrollY0=0,last='';
 const FE=[['swim','Waterhole for a dip'],['waterfall','Waterfall'],['rainforest','Rainforest'],['pram','Pram friendly']];
 const has=(t,f)=>!f||(f=='swim'?t.water=='swim':f=='pram'?/^(Yes|Most|Likely)/.test(t.pram):t.feat.includes(f));
@@ -154,7 +161,7 @@ function trail(t){const done=get('done')[t.id],c=shut(t);
  ${t.note?`<div class="box note"><strong>Before you drive</strong>${t.note}</div>`:''}
  <dl class="facts">${[['Total distance',dist(t.km)],['Walking time',t.time],['Best for ages',t.age+' to 10'],['Route',t.shape],['Prams and wheels',t.pram],['Toilets',t.toilet],['Drive from Brisbane city','About '+drive(t.drive)],['Official track grade',t.grade]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
  <p><strong>Start at:</strong> ${t.start}</p>
- <div class="btns"><a class="btn go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(t.map)}">Directions to the start</a><a class="btn" target="_blank" rel="noopener" href="${ALERTS}">Check today’s alerts</a></div>
+ <div class="btns"><a class="btn go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(t.map)}">Directions to the start</a><a class="btn" target="_blank" rel="noopener" href="${ALERTS}">Check today’s alerts</a><a class="btn" href="#weather-${t.id}">Weather for this walk</a></div>
  ${t.water=='swim'?'<div class="box water"><strong>In the water</strong>No lifeguards. An adult gets in first, checks the depth, then stays within arm’s reach. Stay out if the water is brown, fast or rising.</div>':t.water=='look'?'<div class="box water"><strong>Look, don’t swim</strong>Enjoy the water from the track or lookout on this walk.</div>':''}
  <h2>Find it on a map</h2><div class="map" id="map"></div><div class="btns"><button class="btn" type="button" id="me">Show where I am</button><button class="btn" type="button" id="gpx">Download map pin (GPX)</button></div><p id="mapmsg" role="status"></p>
  <p>Open this spot in:</p><div class="btns">${apps(t).map(a=>`<a class="btn" target="_blank" rel="noopener" href="${esc(a[1])}">${a[0]}</a>`).join('')}</div>
@@ -173,14 +180,14 @@ function safety(){app.innerHTML=`${nav('safety')}<main class="wrap page"><h1>Sta
  <h2>Trail rules for kids</h2><ul class="plain"><li>Stay where you can see your adult.</li><li>Stop and wait at every sign, bridge and creek.</li><li>Hold hands at lookouts and cliffs.</li><li>Lost? Stop, stay put, hug a tree and call out.</li></ul>
  <h2>Waterhole rules for adults</h2><ul class="plain"><li>Check the council or park page before you leave. Rain can shut pools or make the water unsafe for days.</li><li>Get in first. Check depth, rocks, logs and current.</li><li>One adult watches the water and does nothing else. Weak swimmers stay within arm’s reach.</li><li>No jumping, no diving, no climbing above falls.</li><li>Keep heads above water. Fresh water can carry germs, so avoid it with open cuts.</li></ul>
  <h2>Bites, stings and plants</h2><ul class="plain"><li><strong>Snakes:</strong> stop, back away and let it go. If bitten, call 000, keep the person still, and firmly bandage the whole limb. Don’t wash the bite.</li><li><strong>Ticks:</strong> check hair, ears and skin folds after every walk. Get medical help for weakness, trouble breathing or swelling.</li><li><strong>Stinging trees:</strong> don’t touch large, furry, heart-shaped leaves in the rainforest.</li><li><strong>Poisons Information:</strong> <a href="tel:131126">13 11 26</a>, any time.</li></ul>
- <h2>Before you drive</h2><p>Tell someone where you are going and when you will be back. Many trails have no phone signal.</p><div class="btns"><a class="btn go" href="${ALERTS}" target="_blank" rel="noopener">Park alerts</a><a class="btn" href="https://www.bom.gov.au/qld/" target="_blank" rel="noopener">Weather and warnings</a></div><p class="src">General safety information, not a substitute for first aid training.</p></main>`}
+ <h2>Before you drive</h2><p>Tell someone where you are going and when you will be back. Many trails have no phone signal.</p><div class="btns"><a class="btn go" href="${ALERTS}" target="_blank" rel="noopener">Park alerts</a><a class="btn" href="${BOM}" target="_blank" rel="noopener">Weather and warnings</a></div><p class="src">General safety information, not a substitute for first aid training.</p></main>`}
 const PACK=['Water: about 1 litre each, more when it’s hot','Snacks, plus one secret treat for tired legs','Closed shoes with grip','Hat, sunscreen and sunglasses','Insect repellent','First aid kit with two compression bandages','Charged phone and power bank','Rain jacket and a warm layer','Swimmers, towel and water shoes for waterholes','Any medicines, such as an inhaler or EpiPen','A whistle for each child','Bag for rubbish','Dry clothes for the car','Torch'];
 function pack(){app.innerHTML=`${nav('pack')}<main class="wrap page"><h1>Pack a bag</h1><p>Let the kids tick things off. Your ticks stay on this phone.</p>${ticks('pack',PACK)}<div class="btns"><button class="btn" type="button" id="un">Untick everything</button></div></main>`;document.getElementById('un').onclick=()=>{set('pack',{});pack()}}
 app.addEventListener('change',e=>{const u=e.target.closest('[data-t]');if(!u)return;const s=get(u.dataset.t);s[e.target.dataset.i]=e.target.checked;set(u.dataset.t,s)});
 app.addEventListener('click',e=>{if(e.target.closest('.row'))scrollY0=scrollY});
 function route(){const h=location.hash.slice(1),t=TRAILS.find(x=>x.id==h);endMap();
- t?trail(t):h=='safety'?safety():h=='pack'?pack():h=='map'?allMap():home();
- document.title=(t?t.name+', ':h=='safety'?'Stay safe, ':h=='pack'?'Pack a bag, ':h=='map'?'Map, ':'')+'Little Boots';
+ t?trail(t):h=='safety'?safety():h=='pack'?pack():h=='map'?allMap():/^weather/.test(h)?weather(h.slice(8)):home();
+ document.title=(t?t.name+', ':h=='safety'?'Stay safe, ':h=='pack'?'Pack a bag, ':h=='map'?'Map, ':/^weather/.test(h)?'Weather, ':'')+'Little Boots';
  scrollTo(0,!t&&!h&&last?scrollY0:0);if(h)scrollY0=last?scrollY0:0;last=t?t.id:'';}
 history.scrollRestoration='manual';addEventListener('hashchange',route);route();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

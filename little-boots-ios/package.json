@@ -1,0 +1,23 @@
+{
+  "name": "little-boots-ios",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "www": "node make-www.mjs",
+    "sync": "node make-www.mjs && cap sync ios",
+    "open": "npm run sync && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/geolocation": "^9.0.1",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/share": "^9.0.3",
+    "@fontsource/overpass": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "esbuild": "^0.28.2"
+  }
+}

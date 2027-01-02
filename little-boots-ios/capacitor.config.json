@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.cory125.littleboots",
+  "appName": "Little Boots",
+  "webDir": "www",
+  "ios": {
+    "appendUserAgent": "LittleBoots/1.0 (iPhone app; +https://github.com/cory125/corys-repository)",
+    "backgroundColor": "#dfeee6",
+    "contentInset": "never"
+  }
+}

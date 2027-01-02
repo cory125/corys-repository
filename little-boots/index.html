@@ -59,6 +59,7 @@ nav a:focus-visible{outline-color:var(--wattle);outline-offset:-4px}
 @media(max-width:400px){nav a{letter-spacing:-.02em}}
 .parks{list-style:none;padding:0;margin:0;display:grid;gap:12px}.parks li{display:flex;gap:12px;background:#fff;border-radius:6px;padding:14px}.parks p{margin:2px 0 10px}
 .pk{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:6px;background:#0b57a4;color:#fff;font:900 20px/1 Overpass,system-ui,sans-serif;border:2px solid #fff}
+.lic{white-space:pre-wrap;font:14px/1.4 ui-monospace,monospace;background:#fff;padding:12px;border-radius:6px}footer a{display:inline-block;padding:8px 0}
 /* trail page */
 .art{height:clamp(170px,32vw,290px);width:100%;display:block}
 .back{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
@@ -95,8 +96,8 @@ footer{background:var(--fig);color:#fff;padding:22px 0 max(26px,env(safe-area-in
 @media(max-width:360px){.row{grid-template-columns:80px 1fr}.row svg{width:80px}}
 </style></head><body>
 <div id="app"></div>
-<footer><div class="wrap"><p>For children aged 5 to 10 with a capable adult in charge. Conditions change, so read the signs at the trailhead and follow them over this guide.</p><p style="margin-top:8px"><a href="https://parks.qld.gov.au/park-alerts">Today’s park alerts</a></p></div></footer>
-<script src="leaflet.js"></script><script src="trails.js"></script><script src="routes.js"></script><script src="weather.js"></script><script src="alerts.js"></script>
+<footer><div class="wrap"><p>For children aged 5 to 10 with a capable adult in charge. Conditions change, so read the signs at the trailhead and follow them over this guide.</p><p style="margin-top:8px"><a href="https://parks.qld.gov.au/park-alerts">Today’s park alerts</a> &nbsp; <a href="#privacy">Privacy</a> &nbsp; <a href="#credits">Credits</a></p></div></footer>
+<script src="leaflet.js"></script><script src="trails.js"></script><script src="routes.js"></script><script src="weather.js"></script><script src="alerts.js"></script><script src="legal.js"></script>
 <script>
 const app=document.getElementById('app'),ALERTS='https://parks.qld.gov.au/park-alerts';
 const RATE=['','Easy','Moderate','Difficult'];
@@ -206,8 +207,8 @@ function pack(){app.innerHTML=`${nav('safety')}<main class="wrap page"><h1>Pack 
 app.addEventListener('change',e=>{const u=e.target.closest('[data-t]');if(!u)return;const s=get(u.dataset.t);s[e.target.dataset.i]=e.target.checked;set(u.dataset.t,s)});
 app.addEventListener('click',e=>{if(e.target.closest('.row'))scrollY0=scrollY});
 function route(){const h=location.hash.slice(1),t=TRAILS.find(x=>x.id==h);endMap();
- t?trail(t):h=='safety'?safety():h=='pack'?pack():h=='map'?allMap():h=='closures'?closures():/^weather/.test(h)?weather(h.slice(8)):home();
- document.title=(t?t.name+', ':h=='safety'?'Stay safe, ':h=='pack'?'Pack a bag, ':h=='map'?'Map, ':h=='closures'?'Closures, ':/^weather/.test(h)?'Weather, ':'')+'Little Boots';
+ t?trail(t):h=='safety'?safety():h=='pack'?pack():h=='map'?allMap():h=='privacy'?privacy():h=='credits'?credits():h=='closures'?closures():/^weather/.test(h)?weather(h.slice(8)):home();
+ document.title=(t?t.name+', ':h=='safety'?'Stay safe, ':h=='pack'?'Pack a bag, ':h=='map'?'Map, ':h=='privacy'?'Privacy, ':h=='credits'?'Credits, ':h=='closures'?'Closures, ':/^weather/.test(h)?'Weather, ':'')+'Little Boots';
  scrollTo(0,!t&&!h&&last?scrollY0:0);if(h)scrollY0=last?scrollY0:0;last=t?t.id:'';}
 history.scrollRestoration='manual';addEventListener('hashchange',route);route();loadFeed();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

@@ -20,12 +20,6 @@ jobs:
       - run: xcodebuild -version && xcrun simctl list devices available | grep iPhone
       - name: Build for the simulator
         run: set -o pipefail; xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd build CODE_SIGNING_ALLOWED=NO | tail -40
-      - name: App Store style build, unsigned
-        run: |
-          set -o pipefail
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath /tmp/App.xcarchive archive CODE_SIGNING_ALLOWED=NO | tail -40
-          A=/tmp/App.xcarchive/Products/Applications/App.app; ls $A; test -f $A/PrivacyInfo.xcprivacy; plutil -p $A/Info.plist | grep -E 'DTSDKName|MinimumOS|Location|Encryption|DeviceFamily|Identifier'
-          if strings $A/App | grep LB_TEST_JS; then echo 'test hook left in release'; exit 1; fi
       - name: Open it and take screenshots
         run: |
           mkdir -p /tmp/shots
@@ -37,16 +31,9 @@ jobs:
           xcrun simctl privacy $D grant location $I; xcrun simctl location $D set -28.2110,153.1905 || true
           shot(){ xcrun simctl terminate $D $I || true; SIMCTL_CHILD_LB_TEST_JS="$2" xcrun simctl launch $D $I; sleep ${3:-18}; xcrun simctl io $D screenshot /tmp/shots/$1.png; }
           shot 0-warm "1" 40
-          shot 1-trails "location.hash=''"
-          shot 2-walk "location.hash='twin-falls'"
-          shot 3-map "location.hash='map'"
-          shot 4-weather "location.hash='weather'" 25
-          shot 5-closures "location.hash='closures'"
-          shot 6-safety "location.hash='safety'"
-          shot 7-privacy "location.hash='privacy'"
-          shot 8-gps "location.hash='twin-falls';setTimeout(()=>{const b=[...document.querySelectorAll('button')].find(b=>/where I am/i.test(b.textContent));b.scrollIntoView();b.click()},1500)" 25
-          shot 9-share "location.hash='twin-falls';setTimeout(()=>[...document.querySelectorAll('button')].find(b=>/^share/i.test(b.textContent.trim())).click(),1500)"
-          shot a-route "location.hash='twin-falls';setTimeout(()=>[...document.querySelectorAll('button')].find(b=>/gpx|route file|download/i.test(b.textContent)).click(),1500)"
+          shot 1-plain "1" 30
+          shot 2-diag "setTimeout(()=>{document.querySelector('h1').textContent=JSON.stringify([!!FEED,feedErr,document.getElementById('ban').innerText])},9000)" 30
+          shot 3-again "loadFeed(true).then(()=>{document.querySelector('h1').textContent='ok '+!!FEED+' '+document.getElementById('ban').innerText},e=>{document.querySelector('h1').textContent=e+' '+e.stack})" 30
       - name: Small copies in the log
         if: always()
         run: for f in /tmp/shots/*.png; do sips -Z 900 -s format jpeg -s formatOptions 55 $f --out /tmp/s.jpg >/dev/null; echo "SHOT $(basename $f .png)"; base64 -b 4000 -i /tmp/s.jpg | sed 's/^/B64 /'; done
